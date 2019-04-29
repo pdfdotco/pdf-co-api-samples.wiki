@@ -35,18 +35,20 @@ Explore Source Code Samples on Github or click here to contact our dedicated API
 #### https://api.pdf.co/v1/barcode/generate
 
 Generates high quality printable and scannable barcodes as images or PDF. All popular types are supported from Code 39, Code 128 to QR Code, Datamatrix and PDF417. `GET` or `POST` request.  
+#### Supported Formats: JSON
 
 #### Input Parameters
 
 |Param name|	Description|
 |-- |--
-|`encrypt`|optional.	Enable encryption for output file. Must be one of: `true`, `false`.|
-|`name`| optional.	Filename for the generated image. Must be a String|
 |`async`| optional.	Runs processing asynchronously. Returns Use JobId that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of:  `true`, `false`.|
+|`encrypt`| optional.	Enable encryption for output file. Must be one of: `true`, `false`.|
+|`name`| optional.	Filename for the generated image. Must be a String|
 |`value`| optional. Value to be encoded into barcode. Must be a String|
 |`type`| optional. Sets barcode type. Valid values are: `Code128`, `Code39`, `Postnet`, `UPCA`, `EAN8`, `ISBN`, `Codabar`, `I2of5`, `Code93`, `EAN13`, `JAN13`, `Bookland`, `UPCE`, `PDF417`, `PDF417Truncated`, `DataMatrix`, `QRCode`, `Aztec`, `Planet`, `EAN128`, `GS1_128`, `USPSSackLabel`, `USPSTrayLabel`, `DeutschePostIdentcode`, `DeutschePostLeitcode`, `Numly`, `PZN`, `OpticalProduct`, `SwissPostParcel`, `RoyalMail`, `DutchKix`, `SingaporePostalCode`, `EAN2`, `EAN5`, `EAN14`, `MacroPDF417`, `MicroPDF417`, `GS1_DataMatrix`, `Telepen`, `IntelligentMail`, `GS1_DataBar_Omnidirectional`, `GS1_DataBar_Truncated`, `GS1_DataBar_Stacked`, `GS1_DataBar_Stacked_Omnidirectional`, `GS1_DataBar_Limited`, `GS1_DataBar_Expanded`, `GS1_DataBar_Expanded_Stacked`, `MaxiCode`, `Plessey`, `MSI`, `ITF14`, `GTIN12`, `GTIN8`, `GTIN13`, `GTIN14`. Must be a String.|
 
 #### Status Errors
+
 | Code	| Description|
 |-- |--
 |`200`| all is OK|
@@ -61,18 +63,21 @@ Generates high quality printable and scannable barcodes as images or PDF. All po
 
 Read barcodes from images, tiff, pdf documents, scanned documents. All popular types of barcodes are supported from Code 39, Code 128 to QR Code, Datamatrix and PDF417. Supports noisy and damaged barcodes, scans, documents. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
 #### Input Parameters
 
 |Param name|	Description|
 |-- |--
-|`encrypt`|optional.	Enable encryption for output file. Must be one of: `true`, `false`.|
 |`async`| optional.	Runs processing asynchronously. Returns Use JobId that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of:  `true`, `false`.|
+|`encrypt`| optional.	Enable encryption for output file. Must be one of: `true`, `false`.|
 |`types`| optional. Comma-separated list of barcode types to decode. Valid types: `AustralianPostCode`, `Aztec`, `CircularI2of5`, `Codabar`, `CodablockF`, `Code128`, `Code16K`, `Code39`, `Code39Extended`, `Code39Mod43`, `Code39Mod43Extended`, `Code93`, `DataMatrix`, `EAN13`, `EAN2`, `EAN5`, `EAN8`, `GS1`, `GS1DataBarExpanded`, `GS1DataBarExpandedStacked`, `GS1DataBarLimited`, `GS1DataBarOmnidirectional`, `GS1DataBarStacked`, `GTIN12`, `GTIN13`, `GTIN14`, `GTIN8`, `IntelligentMail`, `Interleaved2of5`, `ITF14`, `MaxiCode`, `MICR`, `MicroPDF`, `MSI`, `PatchCode`, `PDF417`, `Pharmacode`, `PostNet`, `PZN`, `QRCode`, `RoyalMail`, `RoyalMailKIX`, `Trioptic`, `UPCA`, `UPCE`, `UPU`. Must be a String.|
-|`file`|optional. Source barcodes file.|
-|`url`|optional. URL of the image or pdf file to decode barcodes from. Must be a String.|
-|`pages`|optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+|`file`| optional. Source barcodes file.|
+|`url`| optional. URL of the image or pdf file to decode barcodes from. Must be a String.|
+|`pages`| optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
 
 #### Status Errors
+
 | Code	| Description|
 |-- |--
 |`400`| bad input parameters|
@@ -86,40 +91,865 @@ Read barcodes from images, tiff, pdf documents, scanned documents. All popular t
 
 Convert XLS, XLSX, CSV spreadsheets into PDF. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional.	Runs processing asynchronously. Returns Use JobId that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of:  `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source barcodes file.|
+|`url`| optional. URL of the image or pdf file to decode barcodes from. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`worksheetIndex`|optional. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/pdf/convert/from/csv
 
 Convert CSV, XLS, XLSX to PDF conversion. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional.	Runs processing asynchronously. Returns Use JobId that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of:  `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/pdf/convert/from/doc
 Convert DOC, DOCX, RTF, TXT, XPS files into PDF. `GET` or `POST` request.  
+
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional.	Runs processing asynchronously. Returns Use JobId that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of:  `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/convert/from/html
 Convert HTML code snippet into full featured PDF. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional.	Runs processing asynchronously. Returns Use JobId that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of:  `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`templatedata`| optional. JSON model which will be used for processing HTML template. Must be a String.|
+|`html`| required. HTML code. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/pdf/convert/from/image
 Create PDF file from one or more JPG, PNG, TIF images. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional.	Runs processing asynchronously. Returns Use JobId that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of:  `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| required. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/pdf/convert/from/url
 Create a rich PDF copy of a website by passing URL link to the source. `GET` request.
+
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional.	Runs processing asynchronously. Returns Use JobId that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of:  `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`templatedata`| optional. JSON model which will be used for processing HTML template. Must be a String.|
+|`url`| required. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ## Document templates 
 
 ### https://api.pdf.co/v1/templates
 Document templates list for current user. `GET` request.
 
+#### Supported Formats: JSON
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`401`|	unauthorized|
+
+####  Examples
+
+    GET /api/v1/templates
+    200
+    [
+      {
+        "id": "c57f79aa",
+        "title": "IT Services Agreement - for our group",
+        "description": "IT Services Agreement - template for our group",
+        "mode": "unlisted",
+        "created_at": "2017-12-02T15:35:59.565Z",
+        "updated_at": "2017-12-02T15:36:52.643Z",
+        "url": "http://pdf.co/t/information-tec-c57f79aa",
+        "url_public": "http://pdf.co/t/information-tec-c57f79aa?secret_token=e12d74d076694e6b97c1"
+      },
+      {
+        "id": "cd70e9e0",
+        "title": "Information Technology Professional Services Agreement",
+        "description": "Information Technology Professional Services Agreement template",
+        "mode": "private",
+        "created_at": "2017-12-02T15:29:09.362Z",
+        "updated_at": "2017-12-02T15:34:34.934Z",
+        "url": "http://pdf.co/t/information-tec-cd70e9e0",
+        "url_public": null
+      },
+      {
+        "id": "17a998ec",
+        "title": "Non-Disclosure Agreement Template",
+        "description": "Non-Disclosure Agreement template",
+        "mode": "unlisted_notify",
+        "created_at": "2017-11-24T13:05:58.697Z",
+        "updated_at": "2017-12-02T15:33:28.720Z",
+        "url": "http://pdf.co/t/contract-nda-17a998ec",
+        "url_public": "http://pdf.co/t/contract-nda-17a998ec?secret_token=6c93ce3c39dfefecc82e"
+      }
+    ]
+
 ### https://api.pdf.co/v1/templates/:id
 Document template information. `GET` request.
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`id`| required.	Document template id. Must be a String. |
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`401`|	unauthorized|
+|`404`|	record not found|
+
+####  Examples
+
+    GET /api/v1/templates/cd70e9e0
+    200
+    {
+      "id": "cd70e9e0",
+      "title": "Information Technology Professional Services Agreement",
+      "mode": "private",
+      "fields": [
+        {
+          "role": "Client",
+          "height": 63.33262935586062,
+          "width": 130.5427666314678,
+          "x": 46.853220696937704,
+          "y": 725.4171066525871,
+          "page": 1,
+          "type": "signature",
+          "name": "s1_s1",
+          "transparent": true,
+          "party_name": null,
+          "party_email": null
+        },
+        {
+          "role": "Contractor",
+          "height": 63.33262935586062,
+          "width": 130.5427666314678,
+          "x": 416.5089757127772,
+          "y": 717.9852164730729,
+          "page": 1,
+          "type": "signature",
+          "name": "s2_s1",
+          "transparent": true,
+          "party_name": null,
+          "party_email": null
+        },
+        {
+          "role": "Client",
+          "height": 21.972544878563887,
+          "width": 344.4519535374868,
+          "x": 75.28827877507919,
+          "y": 179.3347412882788,
+          "page": 0,
+          "type": "text",
+          "name": "s1_t1",
+          "transparent": true,
+          "party_name": null,
+          "party_email": null
+        },
+        {
+          "role": "Contractor",
+          "height": 10.986272439281944,
+          "width": 355.4382259767687,
+          "x": 77.22703273495249,
+          "y": 202.92291446673707,
+          "page": 0,
+          "type": "text",
+          "name": "s2_t1",
+          "transparent": true,
+          "party_name": null,
+          "party_email": null
+        },
+        {
+          "role": "Client",
+          "height": 10.986272439281944,
+          "width": 102.75395987328406,
+          "x": 342.8363252375924,
+          "y": 402.2914466737065,
+          "page": 0,
+          "type": "date",
+          "name": "s1_d1",
+          "transparent": true,
+          "party_name": null,
+          "party_email": null
+        },
+        {
+          "role": "Client",
+          "height": 10.986272439281944,
+          "width": 113.74023231256601,
+          "x": 68.17951425554382,
+          "y": 414.24709609292506,
+          "page": 0,
+          "type": "date",
+          "name": "s1_d2",
+          "transparent": true,
+          "party_name": null,
+          "party_email": null
+        }
+      ],
+      "slug": "information-tec-cd70e9e0",
+      "created_at": "2017-12-02T15:29:09.362Z",
+      "updated_at": "2017-12-02T15:34:34.934Z",
+      "url": "http://pdf.co/t/information-tec-cd70e9e0",
+      "roles": [
+        "Client",
+        "Contractor"
+      ],
+      "url_public": null,
+      "sign_by_owner": false,
+      "sign_by_owner_as": ""
+    }
 
 ### https://api.pdf.co/v1/templates/:id/use
 Creates new document based on the selected template. `GET` request.
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`id`| required.	Document template id. Must be a String.|
+|`title`| optional.	Document template id. Must be a String.|
+|`roles`| required.	Roles data. Must be an Array of nested elements.|
+|`roles[role]`| required.	Role name. Must be a String.|
+|`roles[name]`| required.	Signer name. Must be a String.|
+|`roles[email]`| required.	Signer email. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`401`|	unauthorized|
+|`404`|	record not found|
+
+####  Examples
+
+        POST /api/v1/templates/726b835a/use
+    {
+      "roles": [
+        {
+          "role": "Client",
+          "name": "Super Company, Inc.",
+          "email": "contracts@example.com"
+        },
+        {
+          "role": "Contractor",
+          "name": "Alyssa French",
+          "email": "alyssa@example.com"
+        }
+      ],
+      "fields": [
+        {
+          "s1_t1": "Brett Wheeler (CEO)"
+        }
+      ]
+    }
+    200
+    {
+      "document": {
+        "id": "bd2a126ae563e95827045a5faf040595cb09791db49400b125",
+        "title": "Information_Technology_Professional_Services_Agreement.pdf",
+        "created_at": "2017-12-02T15:44:26.463Z",
+        "updated_at": "2017-12-02T15:44:26.537Z",
+        "executed_document_url": null,
+        "executed_document_hash": null,
+        "fields": [
+          {
+            "role": "Client",
+            "height": 63.33262935586062,
+            "width": 130.5427666314678,
+            "x": 46.853220696937704,
+            "y": 725.4171066525871,
+            "page": 1,
+            "type": "signature",
+            "name": "s1_s1",
+            "transparent": true,
+            "user_id": null
+          },
+          {
+            "role": "Contractor",
+            "height": 63.33262935586062,
+            "width": 130.5427666314678,
+            "x": 416.5089757127772,
+            "y": 717.9852164730729,
+            "page": 1,
+            "type": "signature",
+            "name": "s2_s1",
+            "transparent": true,
+            "user_id": null
+          },
+          {
+            "role": "Client",
+            "height": 21.972544878563887,
+            "width": 344.4519535374868,
+            "x": 75.28827877507919,
+            "y": 179.3347412882788,
+            "page": 0,
+            "type": "text",
+            "name": "s1_t1",
+            "transparent": true,
+            "prefilled": "Brett Wheeler (CEO)",
+            "user_id": null
+          },
+          {
+            "role": "Contractor",
+            "height": 10.986272439281944,
+            "width": 355.4382259767687,
+            "x": 77.22703273495249,
+            "y": 202.92291446673707,
+            "page": 0,
+            "type": "text",
+            "name": "s2_t1",
+            "transparent": true,
+            "user_id": null
+          },
+          {
+            "role": "Client",
+            "height": 10.986272439281944,
+            "width": 102.75395987328406,
+            "x": 342.8363252375924,
+            "y": 402.2914466737065,
+            "page": 0,
+            "type": "date",
+            "name": "s1_d1",
+            "transparent": true,
+            "user_id": null
+          },
+          {
+            "role": "Client",
+            "height": 10.986272439281944,
+            "width": 113.74023231256601,
+            "x": 68.17951425554382,
+            "y": 414.24709609292506,
+            "page": 0,
+            "type": "date",
+            "name": "s1_d2",
+            "transparent": true,
+            "user_id": null
+          }
+        ],
+        "include_certificate": true,
+        "created_from": "api",
+        "executed_at": null,
+        "created_from_id": null,
+        "sender": {
+          "id": "6b4de21ebd4db5cd",
+          "name": "Brett Wheeler",
+          "email": "contracts@example.com"
+        },
+        "recipients": [
+          {
+            "name": "Super Company, Inc.",
+            "email": "contracts@example.com",
+            "invitation_url": "http://pdf.co/invite/2b12ad972c5238d6f9705d80f03131e38aa4572adcc4473cca",
+            "status": "pending",
+            "id": null
+          },
+          {
+            "name": "Alyssa French",
+            "email": "alyssa@example.com",
+            "invitation_url": "http://pdf.co/invite/71b90355552d29bc332f0bf2e24c90c32f54a6c1f9605dcfe2",
+            "status": "pending",
+            "id": null
+          }
+        ],
+        "status": "pending"
+      }
+    }
 
 ## Create and send document from document template
 
 ### https://api.pdf.co/v1/documents
 Get all current user's documents data. `GET` request.
 
+#### Supported Formats: JSON
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`401`|	unauthorized|
+
+####  Examples
+
+    GET /api/v1/documents
+    200
+    {
+      "documents": [
+        {
+          "id": "bd2a126ae563e95827045a5faf040595cb09791db49400b125",
+          "title": "Information_Technology_Professional_Services_Agreement.pdf",
+          "created_at": "2017-12-02T15:44:26.463Z",
+          "updated_at": "2017-12-03T15:52:39.892Z",
+          "sender": {
+            "id": "6b4de21ebd4db5cd",
+            "name": "Brett Wheeler",
+            "email": "brett@gmail.com"
+          },
+          "recipients": [
+            {
+              "name": "Alyssa French",
+              "email": "alyssa@example.com",
+              "invitation_url": "http://pdf.co/invite/71b90355552d29bc332f0bf2e24c90c32f54a6c1f9605dcfe2",
+              "status": "completed",
+              "id": "cb2dc3edd0a34a36"
+            },
+            {
+              "name": "Super Company, Inc.",
+              "email": "contracts@example.com",
+              "invitation_url": "http://pdf.co/invite/2b12ad972c5238d6f9705d80f03131e38aa4572adcc4473cca",
+              "status": "completed",
+              "id": "2b45ecfa01363c9e"
+            }
+          ],
+          "status": "completed"
+        },
+        {
+          "id": "18371109fed2731366937e243792192846d4ea9485738303a9",
+          "title": "contract-nda.pdf",
+          "created_at": "2017-11-23T14:22:48.474Z",
+          "updated_at": "2017-11-23T14:40:16.225Z",
+          "sender": {
+            "id": "6b4de21ebd4db5cd",
+            "name": "Brett Wheeler",
+            "email": "brett@example.com"
+          },
+          "recipients": [
+            {
+              "name": "Disclosing Party",
+              "email": "client@example.com",
+              "invitation_url": "http://pdf.co/invite/097a04d11d56f03f16b52254314a62fe08acefe752ee2280dc",
+              "status": "completed",
+              "id": "6b4de21ebd4db5cd"
+            },
+            {
+              "name": "Receiving Party",
+              "email": "freelancer@example.com",
+              "invitation_url": "http://pdf.co/invite/64316ba3fb93e0c34225d7ff9a0bfd7b338d94155750fdd269",
+              "status": "completed",
+              "id": "c7b634b1ffac3308"
+            }
+          ],
+          "status": "completed"
+        },
+        {
+          "id": "ee0a44ff610c24cbb546d5904d642132979eff94e36591d34f",
+          "title": "founders_agreement.docx",
+          "created_at": "2017-10-13T18:06:48.789Z",
+          "updated_at": "2017-10-13T21:51:15.878Z",
+          "sender": {
+            "id": "6b4de21ebd4db5cd",
+            "name": "Disclosing Party",
+            "email": "client@example.com"
+          },
+          "recipients": [
+            {
+              "name": "Kevin",
+              "email": "kevin@example.com",
+              "invitation_url": "http://pdf.co/invite/8a57f8870824948b77b2dc990af44c3bb10c5a14ab3a7ef614",
+              "status": "completed",
+              "id": "cf374b2c7e5c41ce"
+            },
+            {
+              "name": "Wendy",
+              "email": "wendy@example.com",
+              "invitation_url": "http://pdf.co/invite/f69c50b7689fa9491283e36d1a994a096e8efbd1d32cc23a39",
+              "status": "completed",
+              "id": "5034ac41ce4532ab"
+            },
+            {
+              "name": "Salvador",
+              "email": "salvador@example.com",
+              "invitation_url": "http://pdf.co/invite/34ad51c59e2acbbcf339159885860e88fb750f67b1a39f9787",
+              "status": "completed",
+              "id": "1dc654d2a7ab55c3"
+            }
+          ],
+          "status": "completed"
+        }
+      ]
+    }
+
+
 ### https://api.pdf.co/v1/documents/:id
 Get document data. `GET` request.
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`id`| required.	Document id. Must be a String. |
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`401`|	unauthorized|
+|`404`|	record not found|
+
+####  Examples
+
+    GET /api/v1/documents/b9d00ce740789717b3fa588684234d0e4ce8c667ad813945d9
+    200
+    {
+      "document": {
+        "id": "bd2a126ae563e95827045a5faf040595cb09791db49400b125",
+        "title": "Information_Technology_Professional_Services_Agreement.pdf",
+        "created_at": "2017-12-02T15:44:26.463Z",
+        "updated_at": "2017-12-03T15:52:39.892Z",
+        "executed_document_url": "https://pdf-user-files.s3-us-west-2.amazonaws.com/7b5dfd74b1f8e79073d95d17321f980583ab56803b24e1f6d2/206e227e0f8e45dcaa9aa5de7115197d/Information_Technology_Professional_Services_Agreement-signed-by-Alyssa%20Frenc...pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAJIIQVJKEFIER2WHA%2F20171203%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20171203T155704Z&X-Amz-Expires=1200&X-Amz-SignedHeaders=host&X-Amz-Signature=113c6d7f71b9355bf13146e6da57895cd031e544d27a4bd5453f668b818f3779",
+        "executed_document_hash": "cbc6e14e2b955ace22f2ef34ae3e96bd8147812aea376ae7c0219ae8859c3ea5",
+        "fields": [
+          {
+            "role": "Client",
+            "height": 63.33262935586062,
+            "width": 130.5427666314678,
+            "x": 46.853220696937704,
+            "y": 725.4171066525871,
+            "page": 1,
+            "type": "signature",
+            "name": "s1_s1",
+            "transparent": true,
+            "user_id": "2b45ecfa01363c9e"
+          },
+          {
+            "role": "Contractor",
+            "height": 63.33262935586062,
+            "width": 130.5427666314678,
+            "x": 416.5089757127772,
+            "y": 717.9852164730729,
+            "page": 1,
+            "type": "signature",
+            "name": "s2_s1",
+            "transparent": true,
+            "user_id": "cb2dc3edd0a34a36"
+          },
+          {
+            "role": "Client",
+            "height": 21.972544878563887,
+            "width": 344.4519535374868,
+            "x": 75.28827877507919,
+            "y": 179.3347412882788,
+            "page": 0,
+            "type": "text",
+            "name": "s1_t1",
+            "transparent": true,
+            "prefilled": "Brett Wheeler (CEO)",
+            "user_id": "2b45ecfa01363c9e"
+          },
+          {
+            "role": "Contractor",
+            "height": 10.986272439281944,
+            "width": 355.4382259767687,
+            "x": 77.22703273495249,
+            "y": 202.92291446673707,
+            "page": 0,
+            "type": "text",
+            "name": "s2_t1",
+            "transparent": true,
+            "user_id": "cb2dc3edd0a34a36"
+          },
+          {
+            "role": "Client",
+            "height": 10.986272439281944,
+            "width": 102.75395987328406,
+            "x": 342.8363252375924,
+            "y": 402.2914466737065,
+            "page": 0,
+            "type": "date",
+            "name": "s1_d1",
+            "transparent": true,
+            "user_id": "2b45ecfa01363c9e"
+          },
+          {
+            "role": "Client",
+            "height": 10.986272439281944,
+            "width": 113.74023231256601,
+            "x": 68.17951425554382,
+            "y": 414.24709609292506,
+            "page": 0,
+            "type": "date",
+            "name": "s1_d2",
+            "transparent": true,
+            "user_id": "2b45ecfa01363c9e"
+          }
+        ],
+        "include_certificate": true,
+        "created_from": "api",
+        "executed_at": "2017-12-03T15:52:39.871Z",
+        "created_from_id": null,
+        "sender": {
+          "id": "6b4de21ebd4db5cd",
+          "name": "Brett Wheeler (CEO)",
+          "email": "brett@example.com"
+        },
+        "recipients": [
+          {
+            "name": "Alyssa French",
+            "email": "alyssa@example.com",
+            "invitation_url": "http://pdf.co/invite/71b90355552d29bc332f0bf2e24c90c32f54a6c1f9605dcfe2",
+            "status": "completed",
+            "id": "cb2dc3edd0a34a36"
+          },
+          {
+            "name": "Super Company, Inc.",
+            "email": "contracts@example.com",
+            "invitation_url": "http://pdf.co/invite/2b12ad972c5238d6f9705d80f03131e38aa4572adcc4473cca",
+            "status": "completed",
+            "id": "2b45ecfa01363c9e"
+          }
+        ],
+        "status": "completed",
+        "audits": [
+          {
+            "user_id_from": "6b4de21ebd4db5cd",
+            "user_id_to": null,
+            "user_ip": null,
+            "device_type": null,
+            "browser": null,
+            "browser_version": null,
+            "os": null,
+            "event_type": "document_created",
+            "timestamp": "2017-12-02T15:44:26.000+00:00",
+            "message": "Created the document"
+          },
+          {
+            "user_id_from": "6b4de21ebd4db5cd",
+            "user_id_to": null,
+            "user_ip": null,
+            "device_type": null,
+            "browser": null,
+            "browser_version": null,
+            "os": null,
+            "event_type": "invitation_created",
+            "timestamp": "2017-12-02T15:44:26.000+00:00",
+            "message": "Created the invitation for Alyssa French <alyssa@example.com>"
+          },
+          {
+            "user_id_from": "6b4de21ebd4db5cd",
+            "user_id_to": null,
+            "user_ip": null,
+            "device_type": null,
+            "browser": null,
+            "browser_version": null,
+            "os": null,
+            "event_type": "invitation_created",
+            "timestamp": "2017-12-02T15:44:26.000+00:00",
+            "message": "Created the invitation for Super Company, Inc. <contracts@example.com>"
+          },
+          {
+            "user_id_from": "6b4de21ebd4db5cd",
+            "user_id_to": null,
+            "user_ip": null,
+            "device_type": null,
+            "browser": null,
+            "browser_version": null,
+            "os": null,
+            "event_type": "invitation_sent",
+            "timestamp": "2017-12-02T15:44:26.000+00:00",
+            "message": "Invitation was sent to Super Company, Inc. <contracts@example.com>"
+          },
+          {
+            "user_id_from": "6b4de21ebd4db5cd",
+            "user_id_to": null,
+            "user_ip": null,
+            "device_type": null,
+            "browser": null,
+            "browser_version": null,
+            "os": null,
+            "event_type": "invitation_sent",
+            "timestamp": "2017-12-02T15:44:27.000+00:00",
+            "message": "Invitation was sent to Alyssa French <alyssa@example.com>"
+          },
+          {
+            "user_id_from": "cb2dc3edd0a34a36",
+            "user_id_to": null,
+            "user_ip": "22.11.33.44",
+            "device_type": "desktop",
+            "browser": "Chrome",
+            "browser_version": "62.0.3202.94",
+            "os": "Mac",
+            "event_type": "viewed",
+            "timestamp": "2017-12-03T10:52:40.000+00:00",
+            "message": "Document was viewed by Alyssa French <alyssa@example.com> from IP address 22.11.33.44 in Chrome 62.0.3202.94 browser for Mac 10.12.0 running on desktop"
+          },
+          {
+            "user_id_from": "cb2dc3edd0a34a36",
+            "user_id_to": null,
+            "user_ip": "22.11.33.44",
+            "device_type": "desktop",
+            "browser": "Chrome",
+            "browser_version": "62.0.3202.94",
+            "os": "Mac",
+            "event_type": "viewed",
+            "timestamp": "2017-12-03T10:53:46.000+00:00",
+            "message": "Document was viewed by Alyssa French <alyssa@example.com> from IP address 22.11.33.44 in Chrome 62.0.3202.94 browser for Mac 10.12.0 running on desktop"
+          },
+          {
+            "user_id_from": "cb2dc3edd0a34a36",
+            "user_id_to": null,
+            "user_ip": "22.11.33.44",
+            "device_type": "desktop",
+            "browser": "Chrome",
+            "browser_version": "62.0.3202.94",
+            "os": "Mac",
+            "event_type": "signed",
+            "timestamp": "2017-12-03T10:56:39.000+00:00",
+            "message": "Document was signed by Alyssa French <alyssa@example.com> from IP address 22.11.33.44 in Chrome 62.0.3202.94 browser for Mac 10.12.0 running on desktop"
+          },
+          {
+            "user_id_from": "2b45ecfa01363c9e",
+            "user_id_to": null,
+            "user_ip": "44.44.22.11",
+            "device_type": "smartphone",
+            "browser": "Mobile Safari",
+            "browser_version": "11.0",
+            "os": "iOS",
+            "event_type": "viewed",
+            "timestamp": "2017-12-03T11:05:23.000+00:00",
+            "message": "Document was viewed by Super Company, Inc. <contracts@example.com> from IP address 44.44.22.11 in Mobile Safari 11.0 browser for iOS 11.2 running on smartphone"
+          },
+          {
+            "user_id_from": "2b45ecfa01363c9e",
+            "user_id_to": null,
+            "user_ip": "44.44.22.11",
+            "device_type": "smartphone",
+            "browser": "Mobile Safari",
+            "browser_version": "11.0",
+            "os": "iOS",
+            "event_type": "viewed",
+            "timestamp": "2017-12-03T15:51:46.000+00:00",
+            "message": "Document was viewed by Super Company, Inc. <contracts@example.com> from IP address 44.44.22.11 in Mobile Safari 11.0 browser for iOS 11.2 running on smartphone"
+          },
+          {
+            "user_id_from": "2b45ecfa01363c9e",
+            "user_id_to": null,
+            "user_ip": "44.44.22.11",
+            "device_type": "smartphone",
+            "browser": "Mobile Safari",
+            "browser_version": "11.0",
+            "os": "iOS",
+            "event_type": "signed",
+            "timestamp": "2017-12-03T15:52:26.000+00:00",
+            "message": "Document was signed by Super Company, Inc. <contracts@example.com> from IP address 44.44.22.11 in Mobile Safari 11.0 browser for iOS 11.2 running on smartphone"
+          },
+          {
+            "user_id_from": null,
+            "user_id_to": null,
+            "user_ip": null,
+            "device_type": null,
+            "browser": null,
+            "browser_version": null,
+            "os": null,
+            "event_type": "document_completed",
+            "timestamp": "2017-12-03T15:52:39.000+00:00",
+            "message": "Finalized the document"
+          }
+        ]
+      }
+    }
 
 ## Upload Files and Documents 
 
@@ -127,111 +957,899 @@ Get document data. `GET` request.
 
 FOR LARGE FILES UPLOADING: Get preassigned URL, upload your file using POST to this url, use this URL with API methods. Temporary files are automatically permanently removed after 1 hour. `GET` request.
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`name`| optional. The name the file will be stored with. Must be a String.|
+|`contenttype`| required. Content-Type describing the data contained in the request body, Use `binary/octet-stream`. Must be a String.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/file/upload/url
 Downloads file from a source url and uploads it as a temporary file. Temporary files are automatically permanently removed after 1 hour. `GET` or `POST` request.  
+
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`name`| optional. The name the file will be stored with. Must be a String.|
+|`url`| required. URL of the file to upload. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/file/upload/url
 Uploads file as a temporary file. Temporary files are automatically permanently removed after 1 hour. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`name`| optional. The name the file will be stored with. Must be a String.|
+|`file`| required. Source File. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/file/upload/base64
 Creates temporary file using base64 source data. You may use this temporary file URL with other API methods. Temporary files are automatically permanently removed after 1 hour. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`name`| optional. The name the file will be stored with. Must be a String.|
+|`file`| required. Base64-encoded file bytes. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
+
 ### https://api.pdf.co/v1/file/hash
 Calculate and return MD5 hash of file by url. Commonly used to control if source document has been changed or not because every little change will cause hash string to differ as well. `GET` or `POST` request.  
+
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`file`| optional. Source file to calculate hash.|
+|`url`| optional. URL of the file to calculate hash. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ## Asynchronous Jobs Status Check 
 
 ### https://api.pdf.co/v1/job/check
 Checks and returns status of a job that is running in background. Returns `working`, `failed`, `aborted`, `success`. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`jobid`| required. Id of processing that was started asynchronously. Must be a String. |
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ## Invoice Parsing and Document Parsing 
 
 ### https://api.pdf.co/v1/pdf/documentparser
 Parses and gets data from document using previously prepared template. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional.Enable encryption for output file. Must be one of: `true`, `false`.|
+|`inline`| optional. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`profiles`| optional. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`password`| optional. Password of PDF file. Must be a String.|
+|`unwrap`| optional. Unwrap lines into a single line within table cells when `lineGrouping` is enabled. Must be a String.|
+|`pages`| optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+|`template`| optional. Must be a String.|
+|`lineGrouping`| optional. Line grouping within table cells. Add Use `lineGrouping=1` to enable the grouping. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/pdf/invoiceparser
 Automatically parses PDF, PNG, JPG invoices, detects a company name and returns date, invoice id, total amount. `GET` or `POST` request.  
+
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional.Enable encryption for output file. Must be one of: `true`, `false`.|
+|`inline`| optional. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`password`| optional. Password of PDF file. Must be a String.|
+
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ## PDF Tools 
 
 ### https://api.pdf.co/v1/pdf/merge
 Merges two PDF documents. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional.Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/pdf/optimize
 Optimizes existing PDF file to reduce its file size. `GET` or `POST` request.  
+
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional.Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`password`| optional. Password of PDF file. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/split
 Split PDF document. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional.Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`pages`| optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/pdf/info
 Gets PDF document information. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`password`| optional. Password of PDF file. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/pdf/find
 Finds text in pdf and returns coordinates. `GET` or `POST` request.  
+
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`searchString`| required. Source PDF file.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`pages`| optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+|`inline`| optional. Must be one of: `true`, `false`.|
+|`wordMatchingMode`| optional. Must be a String.|
+|`password`| optional. Password of PDF file. Must be a String.|
+|`regexSearch`| optional. Must be one of: `true`, `false`.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ## Data Extraction From Documents and Scans 
 
 ### https://api.pdf.co/v1/pdf/convert/to/csv
 Extracts data from PDF, PNG, JPG to CSV. Automatically preserves the original layout of tables, rows, columns. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`inline`| optional. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`profiles`| optional. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`password`| optional. Password of PDF file. Must be a String.|
+|`rect`| optional. Must be a String.|
+|`unwrap`| optional. Unwrap lines into a single line within table cells when `lineGrouping` is enabled. Must be a String.|
+|`pages`| optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+|`lineGrouping`| optional. Line grouping within table cells. Add Use `lineGrouping=1` to enable the grouping. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/pdf/convert/to/html
 PDF, PDF, PNG, JPG to HTML conversion. Automatically preserves the original visual layout, vectors, images, formatting. `GET` or `POST` request.  
+
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`password`| optional. Password of PDF file. Must be a String.|
+|`simple`| optional. Set `true` to convert to a plain HTML format. Default is the rich HTML & CSS format keeping the document design. Must be one of: `true`, `false`.|
+|`columns`| optional. Set `true` if the PDF document is arranged in columns like a newspaper. Default is `false`. Must be one of: `true`, `false`.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/convert/to/json
 Extracts data from PDF to JSON. Automatically preserves the original layout of tables, rows, columns. Includes information about coordinates, fonts, font size and styles. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`inline`| optional. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`profiles`| optional. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`password`| optional. Password of PDF file. Must be a String.|
+|`rect`| optional. Must be a String.|
+|`unwrap`| optional. Unwrap lines into a single line within table cells when `lineGrouping` is enabled. Must be a String.|
+|`pages`| optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+|`lineGrouping`| optional. Line grouping within table cells. Add Use `lineGrouping=1` to enable the grouping. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/pdf/convert/to/text
 PDF, PNG, JPG to TEXT conversion. Automatically preserves the original text layout. Restores damaged and scanned text. `GET` or `POST` request.  
+
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`inline`| optional. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`profiles`| optional. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`password`| optional. Password of PDF file. Must be a String.|
+|`rect`| optional. Must be a String.|
+|`unwrap`| optional. Unwrap lines into a single line within table cells when `lineGrouping` is enabled. Must be a String.|
+|`pages`| optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+|`lineGrouping`| optional. Line grouping within table cells. Add Use `lineGrouping=1` to enable the grouping. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/convert/to/xls
 PDF, PNG, JPG to XLS conversion. Automatically preserves the original layout of tables, rows, columns, font styles, font size, colors. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`profiles`| optional. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`password`| optional. Password of PDF file. Must be a String.|
+|`rect`| optional. Must be a String.|
+|`unwrap`| optional. Unwrap lines into a single line within table cells when `lineGrouping` is enabled. Must be a String.|
+|`pages`| optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+|`lineGrouping`| optional. Line grouping within table cells. Add Use `lineGrouping=1` to enable the grouping. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/pdf/convert/to/xlsx
 PDF, PNG, JPG to XLSX conversion. Automatically preserves the original layout of tables, rows, columns, font styles, font size, colors. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`profiles`| optional. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`password`| optional. Password of PDF file. Must be a String.|
+|`rect`| optional. Must be a String.|
+|`unwrap`| optional. Unwrap lines into a single line within table cells when `lineGrouping` is enabled. Must be a String.|
+|`pages`| optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+|`lineGrouping`| optional. Line grouping within table cells. Add Use `lineGrouping=1` to enable the grouping. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/pdf/convert/to/xml
 PDF, PNG, JPG to XML conversion. Automatically preserves the original layout of tables, rows, columns. Includes information about coordinates, fonts, font size and styles. `GET` or `POST` request.  
+
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`inline`| optional. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`profiles`| optional. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`password`| optional. Password of PDF file. Must be a String.|
+|`rect`| optional. Must be a String.|
+|`unwrap`| optional. Unwrap lines into a single line within table cells when `lineGrouping` is enabled. Must be a String.|
+|`pages`| optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+|`lineGrouping`| optional. Line grouping within table cells. Add Use `lineGrouping=1` to enable the grouping. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ## Edit and Modify PDF Documents 
 
 ### https://api.pdf.co/v1/pdf/makesearchable
 Turns scanned pdf file into text searchable pdf file. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`profiles`| optional. Must be a String.|
+|`lang`| optional. Language of PDF file (eng, fra, spa, deu). Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`password`| optional. Password of PDF file. Must be a String.|
+|`rect`| optional. Must be a String.|
+|`pages`| optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/pdf/sign
 E-sign PDF document with visual signature, text, also adds e-signature certificate. `GET` request.
+
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`width`| optional. Width of the signature in PDF Points (1/72 in.). Must be a Integer.|
+|`height`| optional. Height of the signature in PDF Points (1/72 in.). Must be a Integer.|
+|`y`| optional. Y coordinate of the signature in PDF Points (1/72 in.). Must be a Integer.|
+|`x`| optional. X coordinate of the signature in PDF Points (1/72 in.). Must be a Integer.|
+|`transparent`| optional. Must be one of: `true`, `false`.|
+|`color`| optional. Must be a String.|
+|`urlimage`| optional. URL of the signature image file. Must be a String.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`text`| optional. Must be a String.|
+|`type`| optional. Must be a String.|
+|`fontname`| optional. Must be a String.|
+|`pages`| optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/sign
 E-sign PDF document with visual signature, text, also adds e-signature certificate. `POST` request.
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`images`| optional. Image signatures to add. Must be an Array of nested elements.|
+|`images[width]`| optional.  Must be a Integer.|
+|`images[height]`| optional.  Must be a Integer.|
+|`images[y]`| optional.  Must be a Integer.|
+|`images[x]`| optional.  Must be a Integer.|
+|`images[pages]`| optional.  Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+|`annotations`| optional. Annotation (textual) signatures to add. Must be an Array of nested elements.|
+|`annotations[text]`| optional. Annotation text. Must be a String.|
+|`annotations[size]`| optional. Font size. Must be a String.|
+|`annotations[color]`| optional. Font color. Must be a String.|
+|`annotations[fontName]`| optional. Font name. Must be a String.|
+|`annotations[transparent]`| optional. Set background to transparent or not. Must be one of: `true`, `false`.|
+|`annotations[width]`| optional. Width of the signature in PDF Points (1/72 in.). Must be a Integer.|
+|`annotations[height]`| optional. Height of the signature in PDF Points (1/72 in.). Must be a Integer.|
+|`annotations[y]`| optional. Y coordinate of the signature in PDF Points (1/72 in.). Must be a Integer.|
+|`annotations[x]`| optional. X coordinate of the signature in PDF Points (1/72 in.). Must be a Integer.|
+|`annotations[pages]`| optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+|`certificate`| optional. Must be a Hash.|
+|`certificate[title]`| optional. Must be a String.|
+|`certificate[documentReference]`| optional. Must be a String.|
+|`certificate[parties]`| optional. Must be an Array of nested elements.|
+|`certificate[parties][partyId]`| optional. Must be a String.|
+|`certificate[parties][name]`| optional. Must be a String.|
+|`certificate[parties][emails]`| optional. Must be a String.|
+|`certificate[parties][ipAddress]`| optional. Must be a String.|
+|`certificate[parties][timestamp]`| optional. Must be a Integer.|
+|`certificate[parties][role]`| optional. Must be a String.|
+|`certificate[parties]`| optional. Must be an Array of nested elements.|
+|`certificate[parties][timestamp]`| optional. Must be a Integer.|
+|`certificate[parties][message]`| optional. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/pdf/edit/add
 Adds text and images to existing pdf file
+
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`width`| optional. Width of the signature in PDF Points (1/72 in.). Must be a Integer.|
+|`height`| optional. Height of the signature in PDF Points (1/72 in.). Must be a Integer.|
+|`y`| optional. Y coordinate of the signature in PDF Points (1/72 in.). Must be a Integer.|
+|`x`| optional. X coordinate of the signature in PDF Points (1/72 in.). Must be a Integer.|
+|`transparent`| optional. Must be one of: `true`, `false`.|
+|`color`| optional. Must be a String.|
+|`urlimage`| optional. URL of the signature image file. Must be a String.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`text`| optional. Must be a String.|
+|`type`| optional. Must be a String.|
+|`fontname`| optional. Must be a String.|
+|`pages`| optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ## PDF Rendering and Preview Generation 
 
 ### https://api.pdf.co/v1/pdf/convert/to/jpg
 PDF to JPEG conversion. High quality rendering. Also works great for thumbnails generation and previews. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`password`| optional. Password of PDF file. Must be a String.|
+|`rect`| optional. Must be a String.|
+|`pages`| optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/pdf/convert/to/png
 PDF to PNG conversion. High quality rendering. Also works great for thumbnails generation and previews. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`password`| optional. Password of PDF file. Must be a String.|
+|`rect`| optional. Must be a String.|
+|`pages`| optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/pdf/convert/to/tiff
 PDF to high quality TIFF images conversion. High quality rendering. Also works great for thumbnails generation and previews. `GET` or `POST` request.  
+
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`password`| optional. Password of PDF file. Must be a String.|
+|`rect`| optional. Must be a String.|
+|`pages`| optional. Comma-separated list of page indices (or ranges) to process. IMPORTANT: the very first page starts at `0` (zero). To set a range use the dash `-`, for example: `0,2-5,7-`. To set a range from index to the last page use range like this: `2-` (from page #3 as the index starts at zero and till the of the document). For ALL pages just leave this param empty. Example: `0,2-5,7-` means first page, then 3rd page to 6th page, and then the range from 8th (index = `7`) page till the end of the document. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ## Generate an image preview of a website 
 
 ### https://api.pdf.co/v1/url/convert/to/jpg
 Create high-quality JPEG screenshot of web page using its URL. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`width`| optional. Must be a Integer.|
+|`height`| optional. Must be a Integer.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/url/convert/to/png
 Create high-quality PNG screenshot of web page using its URL. `GET` or `POST` request.  
+
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`width`| optional. Must be a Integer.|
+|`height`| optional. Must be a Integer.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ## Actions with Spreadsheets 
 
 ### https://api.pdf.co/v1/xls/convert/to/csv
 Convert XLS into CSV comma separated values file. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`quotationSymbol`| optional. Must be a String.|
+|`separatorSymbol`| optional. Must be a String.|
+|`worksheetIndex`| optional. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/xls/convert/to/html
 Convert XLS into HTML. `GET` or `POST` request.  
 
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`worksheetIndex`| optional. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
 ### https://api.pdf.co/v1/xls/convert/to/json
 Convert XLS into JSON data file. `GET` or `POST` request.  
+
+#### Supported Formats: JSON
+
+#### Input Parameters
+
+|Param name|	Description|
+|-- |--
+|`async`| optional. Runs processing asynchronously. Returns Use `JobId` that you may use with `/job/check` to check state of the processing (possible states: `working`, `failed`, `aborted` and `success`). Must be one of: `true`, `false`.|
+|`encrypt`| optional. Enable encryption for output file. Must be one of: `true`, `false`.|
+|`file`| optional. Source PDF file.|
+|`url`| optional. URL of the source PDF file. Must be a String.|
+|`name`| optional. File name for generated output. Must be a String.|
+|`worksheetIndex`| optional. Must be a String.|
+
+#### Status Errors
+
+| Code	| Description|
+|-- |--
+|`400`| bad input parameters|
+|`401`|	unauthorized|
+|`403`|	not enough credits|
+|`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
