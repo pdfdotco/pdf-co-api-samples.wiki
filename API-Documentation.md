@@ -73,23 +73,33 @@ We are happy to help with integrations and with PoC projects. [Click here](https
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
-Sample Request
-`
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
 {
 "name" : "barcode.png",
 "type" : "Code128",
 "value" : "qweasd123456"
 }
-`
-Response 
-`
+````
+
+Response:
+
+```
+200
 {
     "url": "https://pdf-temp-files.s3.amazonaws.com/97c9b70b7ed54706ace0ea4ccb66a27d/barcode.png",
     "error": false,
     "status": 200,
     "name": "barcode.png"
 }
-`
+```
+
 ### Read Barcode From URL or file
 ### https://api.pdf.co/v1/barcode/read/from/url
 
