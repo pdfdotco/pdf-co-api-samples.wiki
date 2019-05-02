@@ -1,40 +1,56 @@
 # PDF.co Web API (Application Programming Interface)
 
 ## Benefits:
-* Security: API runs on the secure Amazon AWS infrastructure. All data transfers are encrypted by SSL/TLS encryption;
-* You may also use this API via Zapier plugin or as offline on-premise SDK on your own server 
-* API uses so called credits from your account which are reduced for every call and for every page. For example, converting PDF with 2 pages requires 3 credits (1 for transformation, 2 for pages)
+* **Security**: API runs on the secure Amazon AWS infrastructure. All data transfers are encrypted by SSL/TLS encryption;
+* **Zapier plugin** [is available](https://pdf.co/zapier/) 
+* **Offline** on-premise SDKs [are available too](https://pdf.co/offline-download) for running on your own servers
+* **Asynchronous mode** is supported so you can process large files and documents with 100+ pages in the cloud
+* **API** uses so called *credits* from your account which are reduced for every call and for every page. For example, processing/generating document with 2 pages requires 2 credits. Separate methods like uploading, background job check require 1 credit. You may always see how may credits are left using `remainingCredits` property in the returned result.
 
-## How to use with input URL:
+## How to use API with URL as input
 
-* Call any method with url param set to your input URL
-* The method returns JSON with URL to the generated file. Use inline for methods like pdf/to/text if you want to get generated content as a response.
+* Generate a *temporary* public link to your document or file on your side
+* Call any API method with `url` param set to your file's url
+* It will return JSON with a temporary URL to new generated file. Some endpoints like `pdf/to/text` have `inline` property to return generated content inside `body` property of the response.
 
-## How to use with files:
+## How to use API with file as input
 
-* Call any method and set file param to your file
-* The method returns JSON with URL to the generated file. Use inline for methods like pdf/to/text if you want to get generated content as a response.
+* Upload your file using `file` input param available in many API methods
+* API methods will return JSON with a temporary URL to new generated file. Some endpoints like `pdf/to/text` have `inline` property to return generated content inside `body` property of the response.
 
-## How to use async mode with large files or urls:
+## How to use API with large files and with 100+ pages documents
 
-* Request a temporary URL using /file/upload/get-presigned-url. 
-* Upload your file using POST to this URL
-* Call method to transform using the URL from previous steps. Set async param to true so the transformation will run in async mode and will return output URL and the jobId immediately.
-* Check the status of the jobId and once it returns success status, you may use the output URL to download the result.
+Default timeout for all API calls is around `25` seconds. If your call to API (for example, if you run text recognition on 100+ pages scanned document) takes more time then you should use *async* mode. 
 
-## Need help? 
+We designed this mode to be scalable and support large files and documents with hundreds of pages. 
+Enable `async` mode by setting `async` input parameter to `true`. This will tell API method to run processing and background and method will immediately return unique id of new background job (as `jobId` property). Thenn you will need to check background job's status and wait until it is finished.
 
-Explore Source Code Samples on Github or click here to contact our dedicated API support team. Or send email to pdfco@bytescout.zendesk.com and we will be in touch.
+### Async mode workflow, step by step
 
-### Your API key is: 
-[GET YOUR FREE API KEY](https://app.pdf.co/signup)
+1. Request a temporary URL for upload using `/file/upload/get-presigned-url`
+2. Upload your file using `POST` to this temporary URL using any 3rd party way or use `/file/upload` API method
+3. Call API method with this temporary URL as input in `url` param. Set `async` param to `true` so API method will return immediately and will send you output URL (or set of URLs) along with `jobId` immediately. `jobId` is the unique identificator of the background job that will be running on the server.
+4. Now check `status` of this background job using `/job/check` API method with `jobId` param. It will return execution `status`. 
+5. Once job check returns `success` you may use the generated output URL (or URLs) to download generated data.
 
-# PDF.co API v.1.0
+## Source Code Samples
+
+Explore [Source Code Samples on Github](https://github.com/bytescout/pdf-co-api-samples) available for Javascript, Node.js, PHP, Java, C# and VB.NET 
+
+## Contact API support 
+
+We are happy to help with integrations and with PoC projects. [Click here](https://bytescout.zendesk.com/hc/en-us/requests/new?subject=PDF.co%20API) to contact our dedicated API support team. Or simply email us at [pdfco@bytescout.zendesk.com](mailto:pdfco@bytescout.zendesk.com?subject=PDF.co%20API%20support) 
+
+### [Get your free PDF.co API key](https://app.pdf.co/signup)
+
+# PDF.co API v.1.0 - Detailed Documentation
 
 ## Generate Barcodes
 #### https://api.pdf.co/v1/barcode/generate
 
-Generates high quality printable and scannable barcodes as images or PDF. All popular types are supported from Code 39, Code 128 to QR Code, Datamatrix and PDF417. `GET` or `POST` request.  
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Generates high quality printable and scannable barcodes as images or PDF. All popular types are supported from Code 39, Code 128 to QR Code, Datamatrix and PDF417. `GET` or `POST` request.  
 #### Supported Formats: JSON
 
 #### Input Parameters
@@ -61,7 +77,9 @@ Generates high quality printable and scannable barcodes as images or PDF. All po
 ### Read Barcode From URL or file
 ### https://api.pdf.co/v1/barcode/read/from/url
 
-Read barcodes from images, tiff, pdf documents, scanned documents. All popular types of barcodes are supported from Code 39, Code 128 to QR Code, Datamatrix and PDF417. Supports noisy and damaged barcodes, scans, documents. `GET` or `POST` request.  
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Read barcodes from images, tiff, pdf documents, scanned documents. All popular types of barcodes are supported from Code 39, Code 128 to QR Code, Datamatrix and PDF417. Supports noisy and damaged barcodes, scans, documents. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -89,7 +107,9 @@ Read barcodes from images, tiff, pdf documents, scanned documents. All popular t
 
 ### https://api.pdf.co/v1/xls/convert/to/pdf
 
-Convert XLS, XLSX, CSV spreadsheets into PDF. `GET` or `POST` request.  
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Convert XLS, XLSX, CSV spreadsheets into PDF. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -115,7 +135,9 @@ Convert XLS, XLSX, CSV spreadsheets into PDF. `GET` or `POST` request.
 
 ### https://api.pdf.co/v1/pdf/convert/from/csv
 
-Convert CSV, XLS, XLSX to PDF conversion. `GET` or `POST` request.  
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Convert CSV, XLS, XLSX to PDF conversion. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -139,7 +161,10 @@ Convert CSV, XLS, XLSX to PDF conversion. `GET` or `POST` request.
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/convert/from/doc
-Convert DOC, DOCX, RTF, TXT, XPS files into PDF. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Convert DOC, DOCX, RTF, TXT, XPS files into PDF. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -162,7 +187,10 @@ Convert DOC, DOCX, RTF, TXT, XPS files into PDF. `GET` or `POST` request.
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/convert/from/html
-Convert HTML code snippet into full featured PDF. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Convert HTML code snippet into full featured PDF. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -186,7 +214,10 @@ Convert HTML code snippet into full featured PDF. `GET` or `POST` request.
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/convert/from/image
-Create PDF file from one or more JPG, PNG, TIF images. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Create PDF file from one or more JPG, PNG, TIF images. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -210,7 +241,10 @@ Create PDF file from one or more JPG, PNG, TIF images. `GET` or `POST` request.
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/convert/from/url
-Create a rich PDF copy of a website by passing URL link to the source. `GET` request.
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Create a rich PDF copy of a website by passing URL link to the source. `GET` request.
 
 #### Supported Formats: JSON
 
@@ -236,7 +270,10 @@ Create a rich PDF copy of a website by passing URL link to the source. `GET` req
 ## Document templates 
 
 ### https://api.pdf.co/v1/templates
-Document templates list for current user. `GET` request.
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Document templates list for current user. `GET` request.
 
 #### Supported Formats: JSON
 
@@ -284,7 +321,11 @@ Document templates list for current user. `GET` request.
     ]
 
 ### https://api.pdf.co/v1/templates/:id
-Document template information. `GET` request.
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Document template information. `GET` request.
+
 #### Supported Formats: JSON
 
 #### Input Parameters
@@ -402,7 +443,11 @@ Document template information. `GET` request.
     }
 
 ### https://api.pdf.co/v1/templates/:id/use
-Creates new document based on the selected template. `GET` request.
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Creates new document based on the selected template. `GET` request.
+
 #### Supported Formats: JSON
 
 #### Input Parameters
@@ -561,7 +606,10 @@ Creates new document based on the selected template. `GET` request.
 ## Create and send document from document template
 
 ### https://api.pdf.co/v1/documents
-Get all current user's documents data. `GET` request.
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Get all current user's documents data. `GET` request.
 
 #### Supported Formats: JSON
 
@@ -673,7 +721,11 @@ Get all current user's documents data. `GET` request.
 
 
 ### https://api.pdf.co/v1/documents/:id
-Get document data. `GET` request.
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Get document data. `GET` request.
+
 #### Supported Formats: JSON
 
 #### Input Parameters
@@ -955,7 +1007,9 @@ Get document data. `GET` request.
 
 ### https://api.pdf.co/v1/file/upload/get-presigned-url
 
-FOR LARGE FILES UPLOADING: Get preassigned URL, upload your file using POST to this url, use this URL with API methods. Temporary files are automatically permanently removed after 1 hour. `GET` request.
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** FOR LARGE FILES UPLOADING: Get preassigned URL, upload your file using POST to this url, use this URL with API methods. Temporary files are automatically permanently removed after 1 hour. `GET` request.
 
 #### Supported Formats: JSON
 
@@ -977,7 +1031,10 @@ FOR LARGE FILES UPLOADING: Get preassigned URL, upload your file using POST to t
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/file/upload/url
-Downloads file from a source url and uploads it as a temporary file. Temporary files are automatically permanently removed after 1 hour. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Downloads file from a source url and uploads it as a temporary file. Temporary files are automatically permanently removed after 1 hour. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -998,7 +1055,10 @@ Downloads file from a source url and uploads it as a temporary file. Temporary f
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/file/upload/url
-Uploads file as a temporary file. Temporary files are automatically permanently removed after 1 hour. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Uploads file as a temporary file. Temporary files are automatically permanently removed after 1 hour. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1019,7 +1079,10 @@ Uploads file as a temporary file. Temporary files are automatically permanently 
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/file/upload/base64
-Creates temporary file using base64 source data. You may use this temporary file URL with other API methods. Temporary files are automatically permanently removed after 1 hour. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Creates temporary file using base64 source data. You may use this temporary file URL with other API methods. Temporary files are automatically permanently removed after 1 hour. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1041,7 +1104,10 @@ Creates temporary file using base64 source data. You may use this temporary file
 
 
 ### https://api.pdf.co/v1/file/hash
-Calculate and return MD5 hash of file by url. Commonly used to control if source document has been changed or not because every little change will cause hash string to differ as well. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Calculate and return MD5 hash of file by url. Commonly used to control if source document has been changed or not because every little change will cause hash string to differ as well. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1064,7 +1130,10 @@ Calculate and return MD5 hash of file by url. Commonly used to control if source
 ## Asynchronous Jobs Status Check 
 
 ### https://api.pdf.co/v1/job/check
-Checks and returns status of a job that is running in background. Returns `working`, `failed`, `aborted`, `success`. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Checks and returns status of a job that is running in background. Returns `working`, `failed`, `aborted`, `success`. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1085,7 +1154,10 @@ Checks and returns status of a job that is running in background. Returns `worki
 ## Invoice Parsing and Document Parsing 
 
 ### https://api.pdf.co/v1/pdf/documentparser
-Parses and gets data from document using previously prepared template. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Parses and gets data from document using previously prepared template. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1116,7 +1188,10 @@ Parses and gets data from document using previously prepared template. `GET` or 
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/invoiceparser
-Automatically parses PDF, PNG, JPG invoices, detects a company name and returns date, invoice id, total amount. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Automatically parses PDF, PNG, JPG invoices, detects a company name and returns date, invoice id, total amount. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1145,7 +1220,10 @@ Automatically parses PDF, PNG, JPG invoices, detects a company name and returns 
 ## PDF Tools 
 
 ### https://api.pdf.co/v1/pdf/merge
-Merges two PDF documents. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Merges two PDF documents. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1169,7 +1247,10 @@ Merges two PDF documents. `GET` or `POST` request.
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/optimize
-Optimizes existing PDF file to reduce its file size. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Optimizes existing PDF file to reduce its file size. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1194,7 +1275,10 @@ Optimizes existing PDF file to reduce its file size. `GET` or `POST` request.
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/split
-Split PDF document. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Split PDF document. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1219,7 +1303,10 @@ Split PDF document. `GET` or `POST` request.
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/info
-Gets PDF document information. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Gets PDF document information. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1241,7 +1328,10 @@ Gets PDF document information. `GET` or `POST` request.
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/find
-Finds text in pdf and returns coordinates. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Finds text in pdf and returns coordinates. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1273,7 +1363,10 @@ Finds text in pdf and returns coordinates. `GET` or `POST` request.
 ## Data Extraction From Documents and Scans 
 
 ### https://api.pdf.co/v1/pdf/convert/to/csv
-Extracts data from PDF, PNG, JPG to CSV. Automatically preserves the original layout of tables, rows, columns. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Extracts data from PDF, PNG, JPG to CSV. Automatically preserves the original layout of tables, rows, columns. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1304,7 +1397,10 @@ Extracts data from PDF, PNG, JPG to CSV. Automatically preserves the original la
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/convert/to/html
-PDF, PDF, PNG, JPG to HTML conversion. Automatically preserves the original visual layout, vectors, images, formatting. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** PDF, PDF, PNG, JPG to HTML conversion. Automatically preserves the original visual layout, vectors, images, formatting. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1331,7 +1427,10 @@ PDF, PDF, PNG, JPG to HTML conversion. Automatically preserves the original visu
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/convert/to/json
-Extracts data from PDF to JSON. Automatically preserves the original layout of tables, rows, columns. Includes information about coordinates, fonts, font size and styles. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Extracts data from PDF to JSON. Automatically preserves the original layout of tables, rows, columns. Includes information about coordinates, fonts, font size and styles. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1362,7 +1461,10 @@ Extracts data from PDF to JSON. Automatically preserves the original layout of t
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/convert/to/text
-PDF, PNG, JPG to TEXT conversion. Automatically preserves the original text layout. Restores damaged and scanned text. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** PDF, PNG, JPG to TEXT conversion. Automatically preserves the original text layout. Restores damaged and scanned text. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1393,7 +1495,10 @@ PDF, PNG, JPG to TEXT conversion. Automatically preserves the original text layo
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/convert/to/xls
-PDF, PNG, JPG to XLS conversion. Automatically preserves the original layout of tables, rows, columns, font styles, font size, colors. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** PDF, PNG, JPG to XLS conversion. Automatically preserves the original layout of tables, rows, columns, font styles, font size, colors. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1423,7 +1528,10 @@ PDF, PNG, JPG to XLS conversion. Automatically preserves the original layout of 
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/convert/to/xlsx
-PDF, PNG, JPG to XLSX conversion. Automatically preserves the original layout of tables, rows, columns, font styles, font size, colors. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** PDF, PNG, JPG to XLSX conversion. Automatically preserves the original layout of tables, rows, columns, font styles, font size, colors. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1453,7 +1561,10 @@ PDF, PNG, JPG to XLSX conversion. Automatically preserves the original layout of
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/convert/to/xml
-PDF, PNG, JPG to XML conversion. Automatically preserves the original layout of tables, rows, columns. Includes information about coordinates, fonts, font size and styles. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** PDF, PNG, JPG to XML conversion. Automatically preserves the original layout of tables, rows, columns. Includes information about coordinates, fonts, font size and styles. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1486,7 +1597,10 @@ PDF, PNG, JPG to XML conversion. Automatically preserves the original layout of 
 ## Edit and Modify PDF Documents 
 
 ### https://api.pdf.co/v1/pdf/makesearchable
-Turns scanned pdf file into text searchable pdf file. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Turns scanned pdf file into text searchable pdf file. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1515,7 +1629,10 @@ Turns scanned pdf file into text searchable pdf file. `GET` or `POST` request.
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/sign
-E-sign PDF document with visual signature, text, also adds e-signature certificate. `GET` request.
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** E-sign PDF document with visual signature, text, also adds e-signature certificate. `GET` request.
 
 #### Supported Formats: JSON
 
@@ -1550,7 +1667,10 @@ E-sign PDF document with visual signature, text, also adds e-signature certifica
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/sign
-E-sign PDF document with visual signature, text, also adds e-signature certificate. `POST` request.
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** E-sign PDF document with visual signature, text, also adds e-signature certificate. `POST` request.
 
 #### Supported Formats: JSON
 
@@ -1604,7 +1724,10 @@ E-sign PDF document with visual signature, text, also adds e-signature certifica
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/edit/add
-Adds text and images to existing pdf file
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Adds text and images to existing pdf file
 
 #### Supported Formats: JSON
 
@@ -1641,7 +1764,10 @@ Adds text and images to existing pdf file
 ## PDF Rendering and Preview Generation 
 
 ### https://api.pdf.co/v1/pdf/convert/to/jpg
-PDF to JPEG conversion. High quality rendering. Also works great for thumbnails generation and previews. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** PDF to JPEG conversion. High quality rendering. Also works great for thumbnails generation and previews. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1668,7 +1794,10 @@ PDF to JPEG conversion. High quality rendering. Also works great for thumbnails 
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/convert/to/png
-PDF to PNG conversion. High quality rendering. Also works great for thumbnails generation and previews. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** PDF to PNG conversion. High quality rendering. Also works great for thumbnails generation and previews. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1695,7 +1824,10 @@ PDF to PNG conversion. High quality rendering. Also works great for thumbnails g
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/pdf/convert/to/tiff
-PDF to high quality TIFF images conversion. High quality rendering. Also works great for thumbnails generation and previews. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** PDF to high quality TIFF images conversion. High quality rendering. Also works great for thumbnails generation and previews. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1724,7 +1856,10 @@ PDF to high quality TIFF images conversion. High quality rendering. Also works g
 ## Generate an image preview of a website 
 
 ### https://api.pdf.co/v1/url/convert/to/jpg
-Create high-quality JPEG screenshot of web page using its URL. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Create high-quality JPEG screenshot of web page using its URL. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1750,7 +1885,10 @@ Create high-quality JPEG screenshot of web page using its URL. `GET` or `POST` r
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/url/convert/to/png
-Create high-quality PNG screenshot of web page using its URL. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Create high-quality PNG screenshot of web page using its URL. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1778,7 +1916,10 @@ Create high-quality PNG screenshot of web page using its URL. `GET` or `POST` re
 ## Actions with Spreadsheets 
 
 ### https://api.pdf.co/v1/xls/convert/to/csv
-Convert XLS into CSV comma separated values file. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Convert XLS into CSV comma separated values file. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1805,7 +1946,10 @@ Convert XLS into CSV comma separated values file. `GET` or `POST` request.
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/xls/convert/to/html
-Convert XLS into HTML. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Convert XLS into HTML. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
@@ -1830,7 +1974,10 @@ Convert XLS into HTML. `GET` or `POST` request.
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 ### https://api.pdf.co/v1/xls/convert/to/json
-Convert XLS into JSON data file. `GET` or `POST` request.  
+
+*This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
+
+**Description:** Convert XLS into JSON data file. `GET` or `POST` request.  
 
 #### Supported Formats: JSON
 
