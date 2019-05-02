@@ -343,6 +343,7 @@ We are happy to help with integrations and with PoC projects. [Click here](https
 
 ####  Examples
 
+```
     GET /api/v1/templates/cd70e9e0
     200
     {
@@ -441,6 +442,7 @@ We are happy to help with integrations and with PoC projects. [Click here](https
       "sign_by_owner": false,
       "sign_by_owner_as": ""
     }
+```
 
 ### https://api.pdf.co/v1/templates/:id/use
 
@@ -470,6 +472,7 @@ We are happy to help with integrations and with PoC projects. [Click here](https
 
 ####  Examples
 
+```
         POST /api/v1/templates/726b835a/use
     {
       "roles": [
@@ -602,6 +605,7 @@ We are happy to help with integrations and with PoC projects. [Click here](https
         "status": "pending"
       }
     }
+```
 
 ## Create and send document from document template
 
@@ -621,6 +625,7 @@ We are happy to help with integrations and with PoC projects. [Click here](https
 
 ####  Examples
 
+```
     GET /api/v1/documents
     200
     {
@@ -718,7 +723,7 @@ We are happy to help with integrations and with PoC projects. [Click here](https
         }
       ]
     }
-
+```
 
 ### https://api.pdf.co/v1/documents/:id
 
@@ -743,6 +748,7 @@ We are happy to help with integrations and with PoC projects. [Click here](https
 
 ####  Examples
 
+```
     GET /api/v1/documents/b9d00ce740789717b3fa588684234d0e4ce8c667ad813945d9
     200
     {
@@ -1002,6 +1008,7 @@ We are happy to help with integrations and with PoC projects. [Click here](https
         ]
       }
     }
+```
 
 ## Upload Files and Documents 
 
@@ -1760,6 +1767,45 @@ We are happy to help with integrations and with PoC projects. [Click here](https
 |`401`|	unauthorized|
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
+#### Example
+
+```
+{
+	"async": false,
+        "name": "newDocument",
+	"url": "https://www.ets.org/Media/Tests/GRE/pdf/gre_research_validity_data.pdf",
+	"annotations":[
+		{
+			"text":"Test custom text to pdf",
+			"x": 10,
+			"y": 10,
+			"size": 12,
+			"pages": '0,1,3'
+		}
+	],
+	"images": [
+		{
+			"url":"http://www.catster.com/wp-content/uploads/2017/10/A-kitten-meowing-with-his-mouth-open.jpg",
+			"x": 10,
+			"y": 40,
+			"width": 200,
+			"height": 150,
+			"pages": '1,2'
+		}
+	]
+	
+}
+```
+
+```
+{
+    "url": "https://pdf-temp-files.s3.amazonaws.com/f3a554d38704482ab1ff7293f377d86d/newDocument.pdf",
+    "error": false,
+    "status": 200,
+    "name": null
+}
+```
 
 ## PDF Rendering and Preview Generation 
 
