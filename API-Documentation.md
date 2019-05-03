@@ -1844,6 +1844,35 @@ Response:
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+	"name" : "result.xls",
+	"pages" : "",
+	"password" : "",
+	"url" : "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/pdf-to-excel/sample.pdf"
+}
+````
+
+Response:
+
+```
+200
+{
+    "url": "https://pdf-temp-files.s3.amazonaws.com/854fef60b4b84c9b9921f841836b183b/result.xls",
+    "pageCount": 1,
+    "error": false,
+    "status": 200,
+    "name": "result.xls"
+}
+```
+
 ### https://api.pdf.co/v1/pdf/convert/to/xlsx
 
 *This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
@@ -1876,6 +1905,35 @@ Response:
 |`401`|	unauthorized|
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+	"name" : "result.xlsx",
+	"pages" : "",
+	"password" : "",
+	"url" : "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/pdf-to-excel/sample.pdf"
+}
+````
+
+Response:
+
+```
+200
+{
+    "url": "https://pdf-temp-files.s3.amazonaws.com/d063c51ae0e54b5485bc146293e82312/result.xlsx",
+    "pageCount": 1,
+    "error": false,
+    "status": 200,
+    "name": "result.xlsx"
+}
+```
 
 ### https://api.pdf.co/v1/pdf/convert/to/xml
 
@@ -1910,6 +1968,35 @@ Response:
 |`401`|	unauthorized|
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+	"name" : "result.xml",
+	"pages" : "",
+	"password" : "",
+	"url" : "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/pdf-to-xml/sample.pdf"
+}
+````
+
+Response:
+
+```
+200
+{
+    "url": "https://pdf-temp-files.s3.amazonaws.com/9fbce0f9b8e249469c387d505e7a7325/result.xml",
+    "pageCount": 1,
+    "error": false,
+    "status": 200,
+    "name": "result.xml"
+}
+```
 
 ## Edit and Modify PDF Documents 
 
