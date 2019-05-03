@@ -347,6 +347,32 @@ Response:
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST 
+{
+	"name" : "result.pdf",
+	"url" : "http://www.usa.gov"
+}
+````
+Response:
+
+```
+200
+{
+    "url": "https://pdf-temp-files.s3.amazonaws.com/1c660474b355433c955b0b1b27a8a9e1/result.pdf",
+    "pageCount": 2,
+    "error": false,
+    "status": 200,
+    "name": "result.pdf"
+}
+```
+
 ## Document templates 
 
 ### https://api.pdf.co/v1/templates
