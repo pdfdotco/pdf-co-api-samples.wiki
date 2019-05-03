@@ -2533,6 +2533,32 @@ Response:
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+	"pages" : "",
+	"password" : "",
+	"url" : "http://www.usa.gov"
+}
+````
+Response:
+
+```
+200
+{
+    "url": "https://pdf-temp-files.s3.amazonaws.com/cd64fc6d7f86423283cb0aa15e5f028d/www-usa-gov.jpg",
+    "error": false,
+    "status": 200,
+    "name": "www-usa-gov.jpg"
+}
+```
+
 ### https://api.pdf.co/v1/url/convert/to/png
 
 *This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
@@ -2561,6 +2587,33 @@ Response:
 |`401`|	unauthorized|
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+	"pages" : "",
+	"password" : "",
+	"url" : "http://www.usa.gov"
+}
+````
+
+Response:
+
+```
+200
+{
+    "url": "https://pdf-temp-files.s3.amazonaws.com/1a88abbb409246349a2de1b7db5905b5/www-usa-gov.png",
+    "error": false,
+    "status": 200,
+    "name": "www-usa-gov.png"
+}
+```
 
 ## Actions with Spreadsheets 
 
