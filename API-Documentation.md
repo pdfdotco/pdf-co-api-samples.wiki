@@ -1421,6 +1421,27 @@ Response:
 |`401`|	unauthorized|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+	"jobid" : "123"
+}
+````
+Response:
+
+```
+200
+{
+    "status": "working"
+}
+```
+
 ## Invoice Parsing and Document Parsing 
 
 ### https://api.pdf.co/v1/pdf/documentparser
