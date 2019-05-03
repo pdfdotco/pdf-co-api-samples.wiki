@@ -2317,6 +2317,34 @@ Response:
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+    "async": false,
+    "name": "newDocument",
+    "url": "https://www.ets.org/Media/Tests/GRE/pdf/gre_research_validity_data.pdf"
+}
+````
+Response:
+
+```
+200
+{
+    "hash": "e981402c53887825cbf2f2ffe659724440fe360297662039a077115b747d976c",
+    "url": "https://pdf-temp-files.s3.amazonaws.com/f0626b8547f542238b52d0e30d3f54fb/newDocument.pdf",
+    "pageCount": 0,
+    "error": false,
+    "status": 200,
+    "name": "newDocument"
+}
+```
+
 ### https://api.pdf.co/v1/pdf/sign
 
 *This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
@@ -2374,6 +2402,34 @@ Response:
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+    "async": false,
+    "name": "newDocument",
+    "url": "https://www.ets.org/Media/Tests/GRE/pdf/gre_research_validity_data.pdf"
+}
+````
+Response:
+
+```
+200
+{
+    "hash": "e981402c53887825cbf2f2ffe659724440fe360297662039a077115b747d976c",
+    "url": "https://pdf-temp-files.s3.amazonaws.com/f0626b8547f542238b52d0e30d3f54fb/newDocument.pdf",
+    "pageCount": 0,
+    "error": false,
+    "status": 200,
+    "name": "newDocument"
+}
+```
+
 ### https://api.pdf.co/v1/pdf/edit/add
 
 *This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
@@ -2413,8 +2469,12 @@ Response:
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
 #### Example
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
 
 ```
+POST
 {
 	"async": false,
         "name": "newDocument",
@@ -2440,9 +2500,11 @@ Response:
 	]
 	
 }
-```
+````
+Response:
 
 ```
+200
 {
     "url": "https://pdf-temp-files.s3.amazonaws.com/f3a554d38704482ab1ff7293f377d86d/newDocument.pdf",
     "error": false,
