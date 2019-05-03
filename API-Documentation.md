@@ -2295,6 +2295,38 @@ Response:
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+	"pages" : "",
+	"password" : "",
+	"url" : "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/pdf-to-image/sample.pdf"
+}
+````
+
+Response:
+
+```
+200
+{
+    "urls": [
+        "https://pdf-temp-files.s3.amazonaws.com/0291888f85734236b72afda7b512cf3f/sample.jpg",
+        "https://pdf-temp-files.s3.amazonaws.com/620576910561405296072e8a84f73f7e/sample.jpg"
+    ],
+    "pageCount": 2,
+    "error": false,
+    "status": 200,
+    "name": "sample.jpg"
+}
+```
+
+
 ### https://api.pdf.co/v1/pdf/convert/to/png
 
 *This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
@@ -2325,6 +2357,36 @@ Response:
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+	"pages" : "",
+	"password" : "",
+	"url" : "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/pdf-to-image/sample.pdf"
+}
+````
+Response:
+
+```
+200
+{
+    "urls": [
+        "https://pdf-temp-files.s3.amazonaws.com/0c28920424a14c168c29b596c97df41a/sample.png",
+        "https://pdf-temp-files.s3.amazonaws.com/16cf5a5edd594254aeea5636cd06bf2c/sample.png"
+    ],
+    "pageCount": 2,
+    "error": false,
+    "status": 200,
+    "name": "sample.png"
+}
+```
+
 ### https://api.pdf.co/v1/pdf/convert/to/tiff
 
 *This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
@@ -2354,6 +2416,35 @@ Response:
 |`401`|	unauthorized|
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+	"name" : "result.tif",
+	"pages" : "",
+	"password" : "",
+	"url" : "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/pdf-to-image/sample.pdf"
+}
+````
+
+Response:
+
+```
+200
+{
+    "url": "https://pdf-temp-files.s3.amazonaws.com/6f1e0f3a67c94c83bb9c527116753e62/result.tiff",
+    "pageCount": 2,
+    "error": false,
+    "status": 200,
+    "name": "result.tif"
+}
+```
 
 ## Generate an image preview of a website 
 
