@@ -196,11 +196,6 @@ Don't forget to set `x-api-key` param or header param to API key, get yours [her
 POST 
 {
 	"url": "https://pdf-temp-files.s3-us-west-2.amazonaws.com/f222a05911e0454aa7fc464e72d21f81/test.pdf?X-Amz-Expires=900",
-	"X-Amz-Algorithm": "AWS4-HMAC-SHA256",
-	"X-Amz-Credential": "AKIAIZJDPLX6D7EHVCKA/20190503/us-west-2/s3/aws4_request",
-	"X-Amz-Date": "20190503T113129Z",
-	"X-Amz-SignedHeaders": "host",
-	"X-Amz-Signature": "6bd7f86e31cec04a6589d4b17634741f05be52cab7df5cca77963060a4c3986b",
 	"encrypt": "true",
 	"inline": "true"
 }
@@ -2942,11 +2937,6 @@ Don't forget to set `x-api-key` param or header param to API key, get yours [her
 POST
 {
 	"url": "https://pdf-temp-files.s3-us-west-2.amazonaws.com/ccba47ac2edb4a6bbf073f043ccbdaec/test.pdf?X-Amz-Expires=900",
-	"X-Amz-Algorithm": "AWS4-HMAC-SHA256",
-	"X-Amz-Credential": "AKIAIZJDPLX6D7EHVCKA/20190503/us-west-2/s3/aws4_request",
-	"X-Amz-Date": "20190503T111852Z",
-	"X-Amz-SignedHeaders": "host",
-	"X-Amz-Signature": "e9c95da92cb006cc75f03b8aab989a0cbc26ac59bbe8b102eab159900b9bca7d",
 	"encrypt": "true",
 	"inline": "true"
 }
@@ -3003,11 +2993,6 @@ Don't forget to set `x-api-key` param or header param to API key, get yours [her
 POST
 {
 	"url": "https://pdf-temp-files.s3-us-west-2.amazonaws.com/80f542b9966a4b2ea8e426825bc940b5/test.pdf?X-Amz-Expires=900",
-	"X-Amz-Algorithm": "AWS4-HMAC-SHA256",
-	"X-Amz-Credential": "AKIAIZJDPLX6D7EHVCKA/20190503/us-west-2/s3/aws4_request",
-	"X-Amz-Date": "20190503T112742Z",
-	"X-Amz-SignedHeaders": "host",
-	"X-Amz-Signature": "48907cc980d433c8706df692c715c2750c4579058953b17733eba36b08b30e51",
 	"encrypt": "true",
 	"inline": "true"
 }
@@ -3064,11 +3049,6 @@ Don't forget to set `x-api-key` param or header param to API key, get yours [her
 POST
 {
 	"url": "https://pdf-temp-files.s3-us-west-2.amazonaws.com/3ed127348fd448f487fc48cedf8fac4f/test.pdf?X-Amz-Expires=900",
-	"X-Amz-Algorithm": "AWS4-HMAC-SHA256",
-	"X-Amz-Credential": "AKIAIZJDPLX6D7EHVCKA/20190503/us-west-2/s3/aws4_request",
-	"X-Amz-Date": "20190503T125650Z",
-	"X-Amz-SignedHeaders": "host",
-	"X-Amz-Signature": "a5e418d67ac8753985ef5a3d7a51e585ecd742955d3d1f2681aa48e3c334d5f9",
 	"encrypt": "true",
 	"inline": "true"
 }
