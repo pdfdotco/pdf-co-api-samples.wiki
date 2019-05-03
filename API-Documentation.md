@@ -1807,6 +1807,34 @@ Response:
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+	"name" : "result.json",
+	"pages" : "",
+	"password" : "",
+	"url" : "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/pdf-to-json/sample.pdf"
+}
+````
+Response:
+
+```
+200
+{
+    "url": "https://pdf-temp-files.s3.amazonaws.com/417bcb2c094d44deb12738e4eb79cec9/result.json",
+    "pageCount": 1,
+    "error": false,
+    "status": 200,
+    "name": "result.json"
+}
+```
+
 ### https://api.pdf.co/v1/pdf/convert/to/text
 
 *This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
@@ -1840,6 +1868,34 @@ Response:
 |`401`|	unauthorized|
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+	"name" : "result.txt",
+	"pages" : "",
+	"password" : "",
+	"url" : "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/pdf-to-text/sample.pdf"
+}
+````
+Response:
+
+```
+200
+{
+    "url": "https://pdf-temp-files.s3.amazonaws.com/d6fbd25870a94c8cb0f268e5619d6b21/result.txt",
+    "pageCount": 1,
+    "error": false,
+    "status": 200,
+    "name": "result.txt"
+}
+```
 
 ### https://api.pdf.co/v1/pdf/convert/to/xls
 
