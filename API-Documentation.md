@@ -209,8 +209,7 @@ Response:
     "pageCount": 1,
     "error": false,
     "status": 200,
-    "name": "result.pdf",
-    "remainingCredits": 9955
+    "name": "result.pdf"
 }
 ```
 
