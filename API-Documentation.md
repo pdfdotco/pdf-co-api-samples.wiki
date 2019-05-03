@@ -1487,6 +1487,49 @@ Response:
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+	"async": false,
+	"inline" : "true",
+        "name": "newDocument",
+        "password" : "",
+	"url" : "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/pdf-split/sample.pdf"
+}
+````
+
+Response:
+
+```
+200
+{
+    "body": {
+        "sourceId": "Generic Invoice [en]",
+        "fields": {
+            "companyName": {
+                "value": "",
+                "pageIndex": 0
+            },
+            "dateIssued": {
+                "value": "back",
+                "pageIndex": 0
+            }
+        }
+    },
+    "pageCount": 4,
+    "error": false,
+    "status": 200,
+    "name": "newDocument",
+    "remainingCredits": 9882
+}
+```
+
 ## PDF Tools 
 
 ### https://api.pdf.co/v1/pdf/merge
