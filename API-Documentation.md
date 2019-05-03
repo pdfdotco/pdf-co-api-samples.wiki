@@ -2698,6 +2698,39 @@ Response:
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+	"url": "https://pdf-temp-files.s3-us-west-2.amazonaws.com/ccba47ac2edb4a6bbf073f043ccbdaec/test.pdf?X-Amz-Expires=900",
+	"X-Amz-Algorithm": "AWS4-HMAC-SHA256",
+	"X-Amz-Credential": "AKIAIZJDPLX6D7EHVCKA/20190503/us-west-2/s3/aws4_request",
+	"X-Amz-Date": "20190503T111852Z",
+	"X-Amz-SignedHeaders": "host",
+	"X-Amz-Signature": "e9c95da92cb006cc75f03b8aab989a0cbc26ac59bbe8b102eab159900b9bca7d",
+	"encrypt": "true",
+	"inline": "true"
+}
+````
+
+Response:
+
+```
+200
+{
+    "url": "https://pdf-temp-files.s3-us-west-2.amazonaws.com/e86688e95930415e9e961fc99794834c/test.csv?X-Amz-Expires=900&x-amz-security-token=FQoGZXIvYXdzEOX%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaDE1xTwIdrFN2HJCAWiKrAclWke02xxVGYPzp736pz11zRm6e0MMUNZrfoq1xwn%2BLEpV9R1Kh2qbOHzZ6cfyp94r9fT%2FVimkbbcG%2Bag3U0ME2dcjJjwoCpyS14F4cJbwLcmsHkDh4pr%2F%2B0Anpax7qXeNZnY%2FJJ%2BfF6PhN2epBeBkSUOKWYiJtxtn6jMNPIRMvri3btFeT0%2BBbqCQfSi5LLE8BaOi7SJiIvdV5QltUJENeB0aOqcFQtRiWYyiLyrDmBQ%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIA4NRRSZPHJS2SEKWE/20190503/us-west-2/s3/aws4_request&X-Amz-Date=20190503T112452Z&X-Amz-SignedHeaders=host;x-amz-security-token&X-Amz-Signature=e14219d40f3c27520a86959cb3b1ed6e73447b1e52a8921f2af35ce3bf4dd392",
+    "error": false,
+    "status": 200,
+    "name": "test.csv"
+}
+```
+
+
 ### https://api.pdf.co/v1/xls/convert/to/html
 
 *This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
@@ -2725,6 +2758,39 @@ Response:
 |`401`|	unauthorized|
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
+
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+	"url": "https://pdf-temp-files.s3-us-west-2.amazonaws.com/80f542b9966a4b2ea8e426825bc940b5/test.pdf?X-Amz-Expires=900",
+	"X-Amz-Algorithm": "AWS4-HMAC-SHA256",
+	"X-Amz-Credential": "AKIAIZJDPLX6D7EHVCKA/20190503/us-west-2/s3/aws4_request",
+	"X-Amz-Date": "20190503T112742Z",
+	"X-Amz-SignedHeaders": "host",
+	"X-Amz-Signature": "48907cc980d433c8706df692c715c2750c4579058953b17733eba36b08b30e51",
+	"encrypt": "true",
+	"inline": "true"
+}
+````
+
+Response:
+
+```
+200
+{
+    "url": "https://pdf-temp-files.s3-us-west-2.amazonaws.com/e3bf06b1ad454c45be0f16b4936c9c21/test.html?X-Amz-Expires=900&x-amz-security-token=FQoGZXIvYXdzEOX%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaDDLm%2FhxM%2F7p35%2B3aQCKrAYikd%2FHE3esI62HnIbjD9anrfVPsXMGg%2B6cnzaqTqOewy6kAmD2oCj07egoaPMDVGXFxrDtUNgshduItWYkn5QiXoHCrRnA%2BrGYdzjLCIUAtxZhCPMkCa1C43q92%2BEJqUThhjKVXcDVhhSlo4euHodQvTr41itxcAeWBTG32E0hKvOE6yxh3%2Fnr4vLsLwJlaqtWq1UTr29STNZp2ZzSYwGFQkHiibe%2Brhhh54ijry7DmBQ%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIA4NRRSZPHCPND7PMR/20190503/us-west-2/s3/aws4_request&X-Amz-Date=20190503T112836Z&X-Amz-SignedHeaders=host;x-amz-security-token&X-Amz-Signature=339aff7ff71c8350615979d412289a94898ebdfe4bcda309f201969f15f6f0c0",
+    "error": false,
+    "status": 200,
+    "name": "test.html"
+}
+```
+
 
 ### https://api.pdf.co/v1/xls/convert/to/json
 
