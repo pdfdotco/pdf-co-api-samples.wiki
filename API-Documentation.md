@@ -129,6 +129,33 @@ Response:
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+	"url" : "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/pdf-split/sample.pdf",
+	"pages" : "0"
+}
+````
+
+Response:
+
+```
+200
+{
+    "barcodes": [],
+    "pageCount": 1,
+    "error": false,
+    "status": 200,
+    "name": null
+}
+```
+
 ## Create PDF and Convert to PDF 
 
 ### https://api.pdf.co/v1/xls/convert/to/pdf
