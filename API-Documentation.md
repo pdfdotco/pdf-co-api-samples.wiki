@@ -1685,6 +1685,34 @@ Response:
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+	"name" : "result.csv",
+	"pages" : "",
+	"password" : "",
+	"url" : "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/pdf-to-csv/sample.pdf"
+}
+````
+Response:
+
+```
+200
+{
+    "url": "https://pdf-temp-files.s3.amazonaws.com/48ebcc5cf0e043e790a5ae6a2500057d/result.csv",
+    "pageCount": 1,
+    "error": false,
+    "status": 200,
+    "name": "result.csv"
+}
+```
+
 ### https://api.pdf.co/v1/pdf/convert/to/html
 
 *This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
