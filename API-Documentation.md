@@ -1438,6 +1438,34 @@ Response:
 |`403`|	not enough credits|
 |`405`|	Timeout error. To process large documents or files please use asynchronous mode ( set `async` parameter to true) and then check the status using `/job/check` endpoint. If file contains many pages then specify a page range using pages parameter. The number of pages of the document can be obtained using the endpoint `/pdf/info`|
 
+#### Example
+
+Sample Request:
+
+Don't forget to set `x-api-key` param or header param to API key, get yours [here](https://app.pdf.co/signup)
+
+```
+POST
+{
+	"name" : "result.pdf",
+	"password" : "",
+	"url" : "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/pdf-optimize/sample.pdf"
+}
+````
+Response:
+
+```
+200
+{
+    "url": "https://pdf-temp-files.s3.amazonaws.com/a27efb3fe30548dca795dff0aa4b5eb5/result-compressed.pdf",
+    "fileSize": 798473,
+    "pageCount": 5,
+    "error": false,
+    "status": 200,
+    "name": "result-compressed.pdf"
+}
+```
+
 ### https://api.pdf.co/v1/pdf/split
 
 *This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
@@ -1476,8 +1504,8 @@ Don't forget to set `x-api-key` param or header param to API key, get yours [her
 POST
 {
 	"name" : "result.pdf",
-	"password" : "",
-	"url" : "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/pdf-optimize/sample.pdf"
+	"pages" : "1-2,3-",
+	"url" : "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/pdf-split/sample.pdf"
 }
 ````
 Response:
@@ -1485,12 +1513,14 @@ Response:
 ```
 200
 {
-    "url": "https://pdf-temp-files.s3.amazonaws.com/a27efb3fe30548dca795dff0aa4b5eb5/result-compressed.pdf",
-    "fileSize": 798473,
-    "pageCount": 5,
+    "urls": [
+        "https://pdf-temp-files.s3.amazonaws.com/bd7bbb99a8d74bbebc222bb9dd31bced/result_page1-2.pdf",
+        "https://pdf-temp-files.s3.amazonaws.com/ffe034a207a044569daa675f68a825a3/result_page3-.pdf"
+    ],
+    "pageCount": 4,
     "error": false,
     "status": 200,
-    "name": "result-compressed.pdf"
+    "name": "result.pdf"
 }
 ```
 
