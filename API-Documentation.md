@@ -3116,6 +3116,12 @@ Response:
     "status": 200,
     "name": "test.html"
 }
+
+Sample Response from HTML File :
+MC	What is 2+2?	4	correct	3	incorrect	 	 	 
+MA	What C datatypes are 8 bits? (assume i386)	int	 	float	 	double	 	char
+TF	Bagpipes are awesome.	true	 	 	 	 	 	 
+ESS	How have the original Henry Hornbostel buildings influenced campus architecture and design in the last 30 years?
 ```
 
 
