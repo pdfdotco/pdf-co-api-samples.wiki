@@ -3061,7 +3061,9 @@ Response:
     "name": "test.csv"
 }
 
-Sample Response from CSV file : 
+```
+test.csv
+```
 MC,What is 2+2?,4,correct,3,incorrect,,,
 MA,What C datatypes are 8 bits? (assume i386),int,,float,,double,,char
 TF,Bagpipes are awesome.,true,,,,,,
@@ -3126,14 +3128,14 @@ Response:
     "status": 200,
     "name": "test.html"
 }
-
-Sample Response from HTML File :
+```
+test.html
+```
 MC	What is 2+2?	4	correct	3	incorrect	 	 	 
 MA	What C datatypes are 8 bits? (assume i386)	int	 	float	 	double	 	char
 TF	Bagpipes are awesome.	true	 	 	 	 	 	 
 ESS	How have the original Henry Hornbostel buildings influenced campus architecture and design in the last 30 years?
 ```
-
 
 ### https://api.pdf.co/v1/xls/convert/to/json
 
@@ -3188,9 +3190,9 @@ Response:
     "status": 200,
     "name": "test.json"
 }
-
-Sample Response from JSON file:
-
+```
+test.json
+```
 [
   {
     "Column0": "MC",
