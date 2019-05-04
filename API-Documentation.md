@@ -138,8 +138,9 @@ Don't forget to set `x-api-key` param or header param to API key, get yours [her
 ```
 POST
 {
-	"url" : "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/pdf-split/sample.pdf",
-	"pages" : "0"
+	"types" : "Code128,Code39,Interleaved2of5,EAN13",
+	"pages" : "",
+	"url" : "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/barcode-reader/sample.pdf"
 }
 ````
 
@@ -148,7 +149,67 @@ Response:
 ```
 200
 {
-    "barcodes": [],
+    "barcodes": [
+        {
+            "Value": "test123",
+            "RawData": null,
+            "Type": 2,
+            "Rect": "{X=111,Y=60,Width=255,Height=37}",
+            "Page": 0,
+            "File": "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/barcode-reader/sample.pdf",
+            "Confidence": 0.90625155,
+            "TypeName": "Code128"
+        },
+        {
+            "Value": "123456",
+            "RawData": null,
+            "Type": 4,
+            "Rect": "{X=111,Y=129,Width=306,Height=37}",
+            "Page": 0,
+            "File": "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/barcode-reader/sample.pdf",
+            "Confidence": 0.7710818,
+            "TypeName": "Code39"
+        },
+        {
+            "Value": "<FNC1>0112345678901231",
+            "RawData": null,
+            "Type": 2,
+            "Rect": "{X=111,Y=198,Width=305,Height=37}",
+            "Page": 0,
+            "File": "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/barcode-reader/sample.pdf",
+            "Confidence": 0.9156459,
+            "TypeName": "Code128"
+        },
+        {
+            "Value": "12345670",
+            "RawData": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                0
+            ],
+            "Type": 5,
+            "Rect": "{X=111,Y=267,Width=182,Height=0}",
+            "Page": 0,
+            "File": "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/barcode-reader/sample.pdf",
+            "Confidence": 1,
+            "TypeName": "I2of5"
+        },
+        {
+            "Value": "1234567890128",
+            "RawData": null,
+            "Type": 6,
+            "Rect": "{X=102,Y=336,Width=71,Height=72}",
+            "Page": 0,
+            "File": "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/barcode-reader/sample.pdf",
+            "Confidence": 0.895925164,
+            "TypeName": "EAN13"
+        }
+    ],
     "pageCount": 1,
     "error": false,
     "status": 200,
