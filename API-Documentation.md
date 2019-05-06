@@ -2524,7 +2524,25 @@ Response:
     "name": "result.xls"
 }
 ```
+result.xls
+```
+Your Company Name			
+Your Address			
+City, State Zip			
+			Invoice No. 123456
+			Invoice Date 01/01/2016
+Client Name			
+Address			
+City, State Zip			
+Notes			
+Item	Quantity	Price	Total
+Item 1	1	40	40
+Item 2	2	30	60
+Item 3	3	20	60
+Item 4	4	10	40
+		TOTAL	200
 
+```
 ### https://api.pdf.co/v1/pdf/convert/to/xlsx
 
 *This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
