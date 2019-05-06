@@ -2751,7 +2751,6 @@ Response:
 ```
 result.xml
 ```
-This XML file does not appear to have any style information associated with it. The document tree is shown below.
 <document>
 <page index="0">
 <row>
