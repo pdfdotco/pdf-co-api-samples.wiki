@@ -2442,7 +2442,27 @@ Response:
     "name": "result.txt"
 }
 ```
+result.txt
+```
+   Your Company Name 
+       Your Address 
+        City, State Zip 
+                                                                                      Invoice No. 123456 
+                                                                                   Invoice Date 01/01/2016 
+      Client Name 
+       Address 
+        City, State Zip 
 
+       Notes 
+
+
+       Item                                     Quantity                     Price                     Total 
+       Item 1                                              1                      40.00                      40.00 
+       Item 2                                              2                      30.00                      60.00 
+       Item 3                                              3                      20.00                      60.00 
+       Item 4                                              4                      10.00                      40.00 
+                                                           TOTAL                200.00
+```
 ### https://api.pdf.co/v1/pdf/convert/to/xls
 
 *This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
