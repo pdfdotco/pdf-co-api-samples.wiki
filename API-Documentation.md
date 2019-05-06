@@ -1970,8 +1970,8 @@ POST
 	"password" : "",
 	"pages" : "",
 	"url" : "https://s3-us-west-2.amazonaws.com/bytescout-com/files/demo-files/cloud-api/pdf-to-text/sample.pdf",
-	"searchString" : "'\\d{1,}\\.\\d\\d'",
-	"regexSearch" : "True"
+	"searchString" : "Invoice Date \d+/\d+/\d+",
+	"regexSearch" : "true"
 }
 ````
 
@@ -1980,11 +1980,75 @@ Response:
 ```
 200
 {
-    "body": [],
+    "body": [
+        {
+            "text": "Invoice Date 01/01/2016",
+            "left": 436.5400085449219,
+            "top": 130.4599995137751,
+            "width": 122.85311957550027,
+            "height": 11.040000486224898,
+            "pageIndex": 0,
+            "bounds": {
+                "location": {
+                    "isEmpty": false,
+                    "x": 436.54,
+                    "y": 130.46
+                },
+                "size": "122.853119, 11.0400009",
+                "x": 436.54,
+                "y": 130.46,
+                "width": 122.853119,
+                "height": 11.0400009,
+                "left": 436.54,
+                "top": 130.46,
+                "right": 559.3931,
+                "bottom": 141.5,
+                "isEmpty": false
+            },
+            "elementCount": 1,
+            "elements": [
+                {
+                    "index": 0,
+                    "left": 436.5400085449219,
+                    "top": 130.4599995137751,
+                    "width": 122.85311957550027,
+                    "height": 11.040000486224898,
+                    "angle": 0,
+                    "text": "Invoice Date 01/01/2016",
+                    "isNewLine": true,
+                    "fontIsBold": true,
+                    "fontIsItalic": false,
+                    "fontName": "Arial",
+                    "fontSize": 11,
+                    "fontColor": "0, 0, 0",
+                    "fontColorAsOleColor": 0,
+                    "fontColorAsHtmlColor": "#000000",
+                    "bounds": {
+                        "location": {
+                            "isEmpty": false,
+                            "x": 436.54,
+                            "y": 130.46
+                        },
+                        "size": "122.853119, 11.0400009",
+                        "x": 436.54,
+                        "y": 130.46,
+                        "width": 122.853119,
+                        "height": 11.0400009,
+                        "left": 436.54,
+                        "top": 130.46,
+                        "right": 559.3931,
+                        "bottom": 141.5,
+                        "isEmpty": false
+                    }
+                }
+            ]
+        }
+    ],
     "pageCount": 1,
     "error": false,
     "status": 200,
-    "name": "sample.json"
+    "name": "sample.json",
+    "remainingCredits": 998
 }
 ```
 
