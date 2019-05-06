@@ -51,7 +51,7 @@ We are happy to help with integrations and with PoC projects. [Click here](https
 *This method requires PDF.co API key. Get yours [here](https://app.pdf.co/signup)*
 
 **Description:** Generates high quality printable and scannable barcodes as images or PDF. All popular types are supported from Code 39, Code 128 to QR Code, Datamatrix and PDF417. `GET` or `POST` request.  
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -107,7 +107,7 @@ Response:
 
 **Description:** Read barcodes from images, tiff, pdf documents, scanned documents. All popular types of barcodes are supported from Code 39, Code 128 to QR Code, Datamatrix and PDF417. Supports noisy and damaged barcodes, scans, documents. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -225,7 +225,7 @@ Response:
 
 **Description:** Convert XLS, XLSX, CSV spreadsheets into PDF. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -294,7 +294,7 @@ MAT Match the lower-case greek letter with its capital form.
 
 **Description:** Convert CSV, XLS, XLSX to PDF conversion. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -348,7 +348,7 @@ Response:
 
 **Description:** Convert DOC, DOCX, RTF, TXT, XPS files into PDF. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -400,7 +400,7 @@ Response:
 
 **Description:** Convert HTML code snippet into full featured PDF. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -454,7 +454,7 @@ Response:
 
 **Description:** Create PDF file from one or more JPG, PNG, TIF images. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -507,7 +507,7 @@ Response:
 
 **Description:** Create a rich PDF copy of a website by passing URL link to the source. `GET` request.
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -562,7 +562,7 @@ Response:
 
 **Description:** Document templates list for current user. `GET` request.
 
-#### Supported Formats: JSON
+
 
 #### Status Errors
 
@@ -613,7 +613,7 @@ Response:
 
 **Description:** Document template information. `GET` request.
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -737,7 +737,7 @@ Response:
 
 **Description:** Creates new document based on the selected template. `GET` request.
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -902,7 +902,7 @@ Response:
 
 **Description:** Get all current user's documents data. `GET` request.
 
-#### Supported Formats: JSON
+
 
 #### Status Errors
 
@@ -1018,7 +1018,7 @@ Response:
 
 **Description:** Get document data. `GET` request.
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -1305,7 +1305,7 @@ Response:
 
 **Description:** FOR LARGE FILES UPLOADING: Get preassigned URL, upload your file using POST to this url, use this URL with API methods. Temporary files are automatically permanently removed after 1 hour. `GET` request.
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -1354,7 +1354,7 @@ Response:
 
 **Description:** Downloads file from a source url and uploads it as a temporary file. Temporary files are automatically permanently removed after 1 hour. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -1402,7 +1402,7 @@ Response:
 
 **Description:** Uploads file as a temporary file. Temporary files are automatically permanently removed after 1 hour. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -1450,7 +1450,7 @@ Response:
 
 **Description:** Creates temporary file using base64 source data. You may use this temporary file URL with other API methods. Temporary files are automatically permanently removed after 1 hour. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -1500,7 +1500,7 @@ Response:
 
 **Description:** Calculate and return MD5 hash of file by url. Commonly used to control if source document has been changed or not because every little change will cause hash string to differ as well. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -1548,7 +1548,7 @@ Response:
 
 **Description:** Checks and returns status of a job that is running in background. Returns `working`, `failed`, `aborted`, `success`. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -1593,7 +1593,7 @@ Response:
 
 **Description:** Parses and gets data from document using previously prepared template. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -1627,7 +1627,7 @@ Response:
 
 **Description:** Automatically parses PDF, PNG, JPG invoices, detects a company name and returns date, invoice id, total amount. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -1702,7 +1702,7 @@ Response:
 
 **Description:** Merges two PDF documents. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -1755,7 +1755,7 @@ Response:
 
 **Description:** Optimizes existing PDF file to reduce its file size. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -1811,7 +1811,7 @@ Response:
 
 **Description:** Split PDF document. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -1869,7 +1869,7 @@ Response:
 
 **Description:** Gets PDF document information. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -1931,7 +1931,7 @@ Response:
 
 **Description:** Finds text in pdf and returns coordinates. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -2060,7 +2060,7 @@ Response:
 
 **Description:** Extracts data from PDF, PNG, JPG to CSV. Automatically preserves the original layout of tables, rows, columns. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -2139,7 +2139,7 @@ result.csv
 
 **Description:** PDF, PDF, PNG, JPG to HTML conversion. Automatically preserves the original visual layout, vectors, images, formatting. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -2195,8 +2195,7 @@ Response:
 result.html
 ```
 <!DOCTYPE html PUBLIC " -//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
+<html xmlns="http://www.w3.org/1999/xhtml"><head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
 <title></title>
 <style>
@@ -2278,7 +2277,7 @@ result.html
 
 **Description:** Extracts data from PDF to JSON. Automatically preserves the original layout of tables, rows, columns. Includes information about coordinates, fonts, font size and styles. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -2451,7 +2450,7 @@ result.json
 
 **Description:** PDF, PNG, JPG to TEXT conversion. Automatically preserves the original text layout. Restores damaged and scanned text. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -2533,7 +2532,7 @@ result.txt
 
 **Description:** PDF, PNG, JPG to XLS conversion. Automatically preserves the original layout of tables, rows, columns, font styles, font size, colors. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -2613,7 +2612,7 @@ Item 4	4	10	40
 
 **Description:** PDF, PNG, JPG to XLSX conversion. Automatically preserves the original layout of tables, rows, columns, font styles, font size, colors. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -2693,7 +2692,7 @@ Item 4	4	10	40
 
 **Description:** PDF, PNG, JPG to XML conversion. Automatically preserves the original layout of tables, rows, columns. Includes information about coordinates, fonts, font size and styles. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -2872,7 +2871,7 @@ result.xml
 
 **Description:** Turns scanned pdf file into text searchable pdf file. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -2933,7 +2932,7 @@ Response:
 
 **Description:** E-sign PDF document with visual signature, text, also adds e-signature certificate. `GET` request.
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -2999,7 +2998,7 @@ Response:
 
 **Description:** E-sign PDF document with visual signature, text, also adds e-signature certificate. `POST` request.
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -3084,7 +3083,7 @@ Response:
 
 **Description:** Adds text and images to existing pdf file
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -3169,7 +3168,7 @@ Response:
 
 **Description:** PDF to JPEG conversion. High quality rendering. Also works great for thumbnails generation and previews. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -3231,7 +3230,7 @@ Response:
 
 **Description:** PDF to PNG conversion. High quality rendering. Also works great for thumbnails generation and previews. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -3291,7 +3290,7 @@ Response:
 
 **Description:** PDF to high quality TIFF images conversion. High quality rendering. Also works great for thumbnails generation and previews. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -3352,7 +3351,7 @@ Response:
 
 **Description:** Create high-quality JPEG screenshot of web page using its URL. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -3407,7 +3406,7 @@ Response:
 
 **Description:** Create high-quality PNG screenshot of web page using its URL. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -3465,7 +3464,7 @@ Response:
 
 **Description:** Convert XLS into CSV comma separated values file. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -3535,7 +3534,7 @@ MAT,Match the lower-case greek letter with its capital form.,?,?,a,?,G,f,F
 
 **Description:** Convert XLS into HTML. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
@@ -3583,181 +3582,16 @@ Response:
     "name": "test.html"
 }
 ```
+
+**test.html**
+
 ```
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=Windows-1252">
-<title>Example Test</title>
-<style>
-.xl00 {
-	padding:0px 2px;
-	color:windowtext;
-	font-size:10.0pt;
-	font-weight:400;
-	font-style:normal;
-	font-family:Arial;
-	vertical-align:bottom;
-	white-space:nowrap;
-}
-.xl01 {
-	padding:0px 2px;
-	color:windowtext;
-	font-size:10.0pt;
-	font-weight:400;
-	font-style:normal;
-	font-family:Arial;
-	vertical-align:bottom;
-	white-space:nowrap;
-}
-.xl02 {
-	padding:0px 2px;
-	color:windowtext;
-	font-size:10.0pt;
-	font-weight:400;
-	font-style:normal;
-	font-family:Arial;
-	vertical-align:bottom;
-	white-space:nowrap;
-}
-.xl03 {
-	padding:0px 2px;
-	color:windowtext;
-	font-size:10.0pt;
-	font-weight:400;
-	font-style:normal;
-	font-family:Arial;
-	vertical-align:bottom;
-}
-.xl04 {
-	padding:0px 2px;
-	color:windowtext;
-	font-size:10.0pt;
-	font-weight:400;
-	font-style:normal;
-	font-family:Arial;
-	vertical-align:bottom;
-	white-space:nowrap;
-}
-.xl05 {
-	padding:0px 2px;
-	color:windowtext;
-	font-size:10.0pt;
-	font-weight:400;
-	font-style:normal;
-	font-family:Times New Roman;
-	vertical-align:bottom;
-}
-.xl06 {
-	padding:0px 2px;
-	color:windowtext;
-	font-size:10.0pt;
-	font-weight:700;
-	font-style:normal;
-	font-family:Arial;
-	text-align:center;
-	vertical-align:middle;
-	white-space:nowrap;
-}
-.xl07 {
-	padding:0px 2px;
-	color:windowtext;
-	font-size:10.0pt;
-	font-weight:400;
-	font-style:normal;
-	font-family:Arial;
-	text-align:center;
-	vertical-align:middle;
-	white-space:nowrap;
-}
-.xl08 {
-	padding:0px 2px;
-	color:windowtext;
-	font-size:10.0pt;
-	font-weight:700;
-	font-style:normal;
-	font-family:Arial;
-	text-align:center;
-	vertical-align:middle;
-	white-space:nowrap;
-}
-.xl09 {
-	padding:0px 2px;
-	color:windowtext;
-	font-size:10.0pt;
-	font-weight:700;
-	font-style:normal;
-	font-family:Arial;
-	vertical-align:bottom;
-	white-space:nowrap;
-}
-.xl10 {
-	padding:0px 2px;
-	color:windowtext;
-	font-size:10.0pt;
-	font-weight:400;
-	font-style:normal;
-	font-family:Arial;
-	text-align:center;
-	vertical-align:middle;
-	white-space:nowrap;
-}
-.xl11 {
-	padding:0px 2px;
-	color:windowtext;
-	font-size:10.0pt;
-	font-weight:400;
-	font-style:normal;
-	font-family:Arial;
-	text-align:center;
-	vertical-align:bottom;
-	white-space:nowrap;
-}
-.xl12 {
-	padding:0px 2px;
-	color:windowtext;
-	font-size:10.0pt;
-	font-weight:700;
-	font-style:normal;
-	font-family:Arial;
-	vertical-align:middle;
-	white-space:nowrap;
-}
-.xl13 {
-	padding:0px 2px;
-	color:windowtext;
-	font-size:10.0pt;
-	font-weight:700;
-	font-style:normal;
-	font-family:Arial;
-	vertical-align:middle;
-	white-space:nowrap;
-}
-.xl14 {
-	padding:0px 2px;
-	color:windowtext;
-	font-size:10.0pt;
-	font-weight:400;
-	font-style:normal;
-	font-family:Arial;
-	text-align:center;
-	vertical-align:middle;
-	white-space:nowrap;
-}
-.xl15 {
-	padding:0px 2px;
-	color:windowtext;
-	font-size:10.0pt;
-	font-weight:400;
-	font-style:normal;
-	font-family:Arial;
-	text-align:center;
-	vertical-align:middle;
-}
-</style>
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=Windows-1252">
+<title>Example Test</title><style>.xl00{padding:0 2px;color:windowtext;font-size:10.0pt;font-weight:400;font-style:normal;font-family:Arial;vertical-align:bottom;white-space:nowrap}.xl01{padding:0 2px;color:windowtext;font-size:10.0pt;font-weight:400;font-style:normal;font-family:Arial;vertical-align:bottom;white-space:nowrap}.xl02{padding:0 2px;color:windowtext;font-size:10.0pt;font-weight:400;font-style:normal;font-family:Arial;vertical-align:bottom;white-space:nowrap}.xl03{padding:0 2px;color:windowtext;font-size:10.0pt;font-weight:400;font-style:normal;font-family:Arial;vertical-align:bottom}.xl04{padding:0 2px;color:windowtext;font-size:10.0pt;font-weight:400;font-style:normal;font-family:Arial;vertical-align:bottom;white-space:nowrap}.xl05{padding:0 2px;color:windowtext;font-size:10.0pt;font-weight:400;font-style:normal;font-family:Times New Roman;vertical-align:bottom}.xl06{padding:0 2px;color:windowtext;font-size:10.0pt;font-weight:700;font-style:normal;font-family:Arial;text-align:center;vertical-align:middle;white-space:nowrap}.xl07{padding:0 2px;color:windowtext;font-size:10.0pt;font-weight:400;font-style:normal;font-family:Arial;text-align:center;vertical-align:middle;white-space:nowrap}.xl08{padding:0 2px;color:windowtext;font-size:10.0pt;font-weight:700;font-style:normal;font-family:Arial;text-align:center;vertical-align:middle;white-space:nowrap}.xl09{padding:0 2px;color:windowtext;font-size:10.0pt;font-weight:700;font-style:normal;font-family:Arial;vertical-align:bottom;white-space:nowrap}.xl10{padding:0 2px;color:windowtext;font-size:10.0pt;font-weight:400;font-style:normal;font-family:Arial;text-align:center;vertical-align:middle;white-space:nowrap}.xl11{padding:0 2px;color:windowtext;font-size:10.0pt;font-weight:400;font-style:normal;font-family:Arial;text-align:center;vertical-align:bottom;white-space:nowrap}.xl12{padding:0 2px;color:windowtext;font-size:10.0pt;font-weight:700;font-style:normal;font-family:Arial;vertical-align:middle;white-space:nowrap}.xl13{padding:0 2px;color:windowtext;font-size:10.0pt;font-weight:700;font-style:normal;font-family:Arial;vertical-align:middle;white-space:nowrap}.xl14{padding:0 2px;color:windowtext;font-size:10.0pt;font-weight:400;font-style:normal;font-family:Arial;text-align:center;vertical-align:middle;white-space:nowrap}.xl15{padding:0 2px;color:windowtext;font-size:10.0pt;font-weight:400;font-style:normal;font-family:Arial;text-align:center;vertical-align:middle}</style>
 </head>
 <body>
-<div style='padding:5px;'>
-<table border=0 cellpadding=1 cellspacing=0 style='border-collapse:collapse; table-layout:fixed;'>
+<div style='padding:5px'>
+<table border=0 cellpadding=1 cellspacing=0 style='border-collapse:collapse;table-layout:fixed'>
 <col class=xl01 width=81 style='width:56pt'/>
 <col class=xl01 width=318 style='width:222pt'/>
 <col class=xl01 width=81 style='width:56pt'/>
@@ -3767,136 +3601,19 @@ Response:
 <col class=xl01 width=81 style='width:56pt'/>
 <col class=xl01 width=81 style='width:56pt'/>
 <col class=xl01 width=81 style='width:56pt'/>
-<tr height=19 style='height:12.8pt'>
-<td>
-MC</td>
-<td>
-What is 2+2?</td>
-<td>
-4</td>
-<td>
-correct</td>
-<td>
-3</td>
-<td>
-incorrect</td>
-<td>
-&nbsp;</td>
-<td>
-&nbsp;</td>
-<td>
-&nbsp;</td>
+<tr height=19 style='height:12.8pt'><td>MC</td><td>What is 2+2?</td><td>4</td><td>correct</td><td>3</td><td>incorrect</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp</td>
 </tr>
-<tr height=19 style='height:12.8pt'>
-<td>
-MA</td>
-<td>
-What C datatypes are 8 bits? (assume i386)</td>
-<td>
-int</td>
-<td>
-&nbsp;</td>
-<td>
-float</td>
-<td>
-&nbsp;</td>
-<td>
-double</td>
-<td>
-&nbsp;</td>
-<td>
-char</td>
+<tr height=19 style='height:12.8pt'><td>MA</td><td>What C datatypes are 8 bits? (assume i386)</td><td>int</td><td>&nbsp;</td><td>float</td>
+<td>&nbsp;</td><td>double</td><td>&nbsp;</td><td>char</td>
 </tr>
-<tr height=19 style='height:12.8pt'>
-<td>
-TF</td>
-<td>
-Bagpipes are awesome.</td>
-<td class=xl02>true</td>
-<td>
-&nbsp;</td>
-<td>
-&nbsp;</td>
-<td>
-&nbsp;</td>
-<td>
-&nbsp;</td>
-<td>
-&nbsp;</td>
-<td>
-&nbsp;</td>
+<tr height=19 style='height:12.8pt'><td>TF</td><td>Bagpipes are awesome.</td><td class=xl02>true</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
 </tr>
-<tr height=51 style='height:35.1pt'>
-<td>
-ESS</td>
-<td class=xl03>How have the original Henry Hornbostel buildings influenced campus architecture and design in the last 30 years?</td>
-<td>
-&nbsp;</td>
-<td>
-&nbsp;</td>
-<td>
-&nbsp;</td>
-<td>
-&nbsp;</td>
-<td>
-&nbsp;</td>
-<td>
-&nbsp;</td>
-<td>
-&nbsp;</td>
+<tr height=51 style='height:35.1pt'><td>ESS</td><td class=xl03>How have the original Henry Hornbostel buildings influenced campus architecture and design in the last 30 years</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr height=21 style='height:14.1pt'><td>ORD</td><td>Rank the following in their order of operation.</td><td>Parentheses</td><td>Exponents</td><td>Division</td><td>Addition</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
 </tr>
-<tr height=21 style='height:14.1pt'>
-<td>
-ORD</td>
-<td>
-Rank the following in their order of operation.</td>
-<td>
-Parentheses</td>
-<td>
-Exponents</td>
-<td>
-Division</td>
-<td>
-Addition</td>
-<td>
-&nbsp;</td>
-<td>
-&nbsp;</td>
-<td>
-&nbsp;</td>
-</tr>
-<tr height=19 style='height:12.8pt'>
-<td>
-FIB</td>
-<td>
-The student activities fee is</td>
-<td>
-95</td>
-<td>
-dollars for students enrolled in</td>
-<td>
-19</td>
-<td class=xl04>units or more,</td>
-<td>
-&nbsp;</td>
-<td>
-&nbsp;</td>
-<td>
-&nbsp;</td>
-</tr>
-<tr height=19 style='height:12.8pt'>
-<td>
-MAT</td>
-<td>
-Match the lower-case greek letter with its capital form.</td>
-<td class=xl05>?</td>
-<td>
-?</td>
-<td class=xl05>a</td>
-<td class=xl05>?</td>
-<td class=xl05>G</td>
-<td class=xl05>f</td>
-<td class=xl05>F</td>
+<tr height=19 style='height:12.8pt'><td>FIB</td><td>The student activities fee is</td><td>95</td><td>dollars for students enrolled in</td><td>19</td><td class=xl04>units ormore,</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr height=19 style='height:12.8pt'><td>MAT</td><td>Match the lower-case greek letter with its capital form.</td><td class=xl05>?</td><td>?</td>
+<td class=xl05>a</td><td class=xl05>?</td><td class=xl05>G</td><td class=xl05>f</td><td class=xl05>F</td>
 </tr>
 </table>
 </div>
@@ -3910,7 +3627,7 @@ Match the lower-case greek letter with its capital form.</td>
 
 **Description:** Convert XLS into JSON data file. `GET` or `POST` request.  
 
-#### Supported Formats: JSON
+
 
 #### Input Parameters
 
