@@ -256,7 +256,7 @@ Don't forget to set `x-api-key` param or header param to API key, get yours [her
 ```
 POST 
 {
-	"url": "https://pdf-temp-files.s3-us-west-2.amazonaws.com/f222a05911e0454aa7fc464e72d21f81/test.pdf?X-Amz-Expires=900",
+	"url": "https://pdf-temp-files.s3-us-west-2.amazonaws.com/test.xls",
 	"encrypt": "true",
 	"inline": "true"
 }
@@ -538,7 +538,7 @@ Don't forget to set `x-api-key` param or header param to API key, get yours [her
 POST 
 {
 	"name" : "result.pdf",
-	"url" : "http://www.usa.gov"
+	"url" : "https://www.wikipedia.org"
 }
 ````
 Response:
@@ -3386,7 +3386,7 @@ POST
 {
 	"pages" : "",
 	"password" : "",
-	"url" : "http://www.usa.gov"
+	"url" : "https://www.wikipedia.org"
 }
 ````
 Response:
@@ -3394,10 +3394,10 @@ Response:
 ```
 200
 {
-    "url": "https://pdf-temp-files.s3.amazonaws.com/cd64fc6d7f86423283cb0aa15e5f028d/www-usa-gov.jpg",
+    "url": "https://pdf-temp-files.s3.amazonaws.com/cd64fc6d7f86423283cb0aa15e5f028d/www-wikipedia-org.jpg",
     "error": false,
     "status": 200,
-    "name": "www-usa-gov.jpg"
+    "name": "www-wikipedia-org.jpg"
 }
 ```
 
@@ -3441,7 +3441,7 @@ POST
 {
 	"pages" : "",
 	"password" : "",
-	"url" : "http://www.usa.gov"
+	"url" : "https://www.wikipedia.org"
 }
 ````
 
@@ -3450,10 +3450,10 @@ Response:
 ```
 200
 {
-    "url": "https://pdf-temp-files.s3.amazonaws.com/1a88abbb409246349a2de1b7db5905b5/www-usa-gov.png",
+    "url": "https://pdf-temp-files.s3.amazonaws.com/1a88abbb409246349a2de1b7db5905b5/www-wikipedia-org.png",
     "error": false,
     "status": 200,
-    "name": "www-usa-gov.png"
+    "name": "www-wikipedia-org.png"
 }
 ```
 
@@ -3498,7 +3498,7 @@ Don't forget to set `x-api-key` param or header param to API key, get yours [her
 ```
 POST
 {
-	"url": "https://pdf-temp-files.s3-us-west-2.amazonaws.com/ccba47ac2edb4a6bbf073f043ccbdaec/test.pdf?X-Amz-Expires=900",
+	"url": "https://pdf-temp-files.s3-us-west-2.amazonaws.com/ccba47ac2edb4a6bbf073f043ccbdaec/test.pdf",
 	"encrypt": "true",
 	"inline": "true"
 }
@@ -3566,7 +3566,7 @@ Don't forget to set `x-api-key` param or header param to API key, get yours [her
 ```
 POST
 {
-	"url": "https://pdf-temp-files.s3-us-west-2.amazonaws.com/80f542b9966a4b2ea8e426825bc940b5/test.pdf?X-Amz-Expires=900",
+	"url": "https://pdf-temp-files.s3-us-west-2.amazonaws.com/80f542b9966a4b2ea8e426825bc940b5/test.pdf",
 	"encrypt": "true",
 	"inline": "true"
 }
@@ -3941,7 +3941,7 @@ Don't forget to set `x-api-key` param or header param to API key, get yours [her
 ```
 POST
 {
-	"url": "https://pdf-temp-files.s3-us-west-2.amazonaws.com/3ed127348fd448f487fc48cedf8fac4f/test.pdf?X-Amz-Expires=900",
+	"url": "https://pdf-temp-files.s3-us-west-2.amazonaws.com/3ed127348fd448f487fc48cedf8fac4f/test.pdf",
 	"encrypt": "true",
 	"inline": "true"
 }
