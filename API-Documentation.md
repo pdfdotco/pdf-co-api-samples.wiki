@@ -3583,12 +3583,325 @@ Response:
     "name": "test.html"
 }
 ```
-test.html
 ```
-MC	What is 2+2?	4	correct	3	incorrect	 	 	 
-MA	What C datatypes are 8 bits? (assume i386)	int	 	float	 	double	 	char
-TF	Bagpipes are awesome.	true	 	 	 	 	 	 
-ESS	How have the original Henry Hornbostel buildings influenced campus architecture and design in the last 30 years?
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Windows-1252">
+<title>Example Test</title>
+<style>
+.xl00 {
+	padding:0px 2px;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:400;
+	font-style:normal;
+	font-family:Arial;
+	vertical-align:bottom;
+	white-space:nowrap;
+}
+.xl01 {
+	padding:0px 2px;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:400;
+	font-style:normal;
+	font-family:Arial;
+	vertical-align:bottom;
+	white-space:nowrap;
+}
+.xl02 {
+	padding:0px 2px;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:400;
+	font-style:normal;
+	font-family:Arial;
+	vertical-align:bottom;
+	white-space:nowrap;
+}
+.xl03 {
+	padding:0px 2px;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:400;
+	font-style:normal;
+	font-family:Arial;
+	vertical-align:bottom;
+}
+.xl04 {
+	padding:0px 2px;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:400;
+	font-style:normal;
+	font-family:Arial;
+	vertical-align:bottom;
+	white-space:nowrap;
+}
+.xl05 {
+	padding:0px 2px;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:400;
+	font-style:normal;
+	font-family:Times New Roman;
+	vertical-align:bottom;
+}
+.xl06 {
+	padding:0px 2px;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:700;
+	font-style:normal;
+	font-family:Arial;
+	text-align:center;
+	vertical-align:middle;
+	white-space:nowrap;
+}
+.xl07 {
+	padding:0px 2px;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:400;
+	font-style:normal;
+	font-family:Arial;
+	text-align:center;
+	vertical-align:middle;
+	white-space:nowrap;
+}
+.xl08 {
+	padding:0px 2px;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:700;
+	font-style:normal;
+	font-family:Arial;
+	text-align:center;
+	vertical-align:middle;
+	white-space:nowrap;
+}
+.xl09 {
+	padding:0px 2px;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:700;
+	font-style:normal;
+	font-family:Arial;
+	vertical-align:bottom;
+	white-space:nowrap;
+}
+.xl10 {
+	padding:0px 2px;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:400;
+	font-style:normal;
+	font-family:Arial;
+	text-align:center;
+	vertical-align:middle;
+	white-space:nowrap;
+}
+.xl11 {
+	padding:0px 2px;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:400;
+	font-style:normal;
+	font-family:Arial;
+	text-align:center;
+	vertical-align:bottom;
+	white-space:nowrap;
+}
+.xl12 {
+	padding:0px 2px;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:700;
+	font-style:normal;
+	font-family:Arial;
+	vertical-align:middle;
+	white-space:nowrap;
+}
+.xl13 {
+	padding:0px 2px;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:700;
+	font-style:normal;
+	font-family:Arial;
+	vertical-align:middle;
+	white-space:nowrap;
+}
+.xl14 {
+	padding:0px 2px;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:400;
+	font-style:normal;
+	font-family:Arial;
+	text-align:center;
+	vertical-align:middle;
+	white-space:nowrap;
+}
+.xl15 {
+	padding:0px 2px;
+	color:windowtext;
+	font-size:10.0pt;
+	font-weight:400;
+	font-style:normal;
+	font-family:Arial;
+	text-align:center;
+	vertical-align:middle;
+}
+</style>
+</head>
+<body>
+<div style='padding:5px;'>
+<table border=0 cellpadding=1 cellspacing=0 style='border-collapse:collapse; table-layout:fixed;'>
+<col class=xl01 width=81 style='width:56pt'/>
+<col class=xl01 width=318 style='width:222pt'/>
+<col class=xl01 width=81 style='width:56pt'/>
+<col class=xl01 width=185 style='width:129pt'/>
+<col class=xl01 width=81 style='width:56pt'/>
+<col class=xl01 width=90 style='width:63pt'/>
+<col class=xl01 width=81 style='width:56pt'/>
+<col class=xl01 width=81 style='width:56pt'/>
+<col class=xl01 width=81 style='width:56pt'/>
+<tr height=19 style='height:12.8pt'>
+<td>
+MC</td>
+<td>
+What is 2+2?</td>
+<td>
+4</td>
+<td>
+correct</td>
+<td>
+3</td>
+<td>
+incorrect</td>
+<td>
+&nbsp;</td>
+<td>
+&nbsp;</td>
+<td>
+&nbsp;</td>
+</tr>
+<tr height=19 style='height:12.8pt'>
+<td>
+MA</td>
+<td>
+What C datatypes are 8 bits? (assume i386)</td>
+<td>
+int</td>
+<td>
+&nbsp;</td>
+<td>
+float</td>
+<td>
+&nbsp;</td>
+<td>
+double</td>
+<td>
+&nbsp;</td>
+<td>
+char</td>
+</tr>
+<tr height=19 style='height:12.8pt'>
+<td>
+TF</td>
+<td>
+Bagpipes are awesome.</td>
+<td class=xl02>true</td>
+<td>
+&nbsp;</td>
+<td>
+&nbsp;</td>
+<td>
+&nbsp;</td>
+<td>
+&nbsp;</td>
+<td>
+&nbsp;</td>
+<td>
+&nbsp;</td>
+</tr>
+<tr height=51 style='height:35.1pt'>
+<td>
+ESS</td>
+<td class=xl03>How have the original Henry Hornbostel buildings influenced campus architecture and design in the last 30 years?</td>
+<td>
+&nbsp;</td>
+<td>
+&nbsp;</td>
+<td>
+&nbsp;</td>
+<td>
+&nbsp;</td>
+<td>
+&nbsp;</td>
+<td>
+&nbsp;</td>
+<td>
+&nbsp;</td>
+</tr>
+<tr height=21 style='height:14.1pt'>
+<td>
+ORD</td>
+<td>
+Rank the following in their order of operation.</td>
+<td>
+Parentheses</td>
+<td>
+Exponents</td>
+<td>
+Division</td>
+<td>
+Addition</td>
+<td>
+&nbsp;</td>
+<td>
+&nbsp;</td>
+<td>
+&nbsp;</td>
+</tr>
+<tr height=19 style='height:12.8pt'>
+<td>
+FIB</td>
+<td>
+The student activities fee is</td>
+<td>
+95</td>
+<td>
+dollars for students enrolled in</td>
+<td>
+19</td>
+<td class=xl04>units or more,</td>
+<td>
+&nbsp;</td>
+<td>
+&nbsp;</td>
+<td>
+&nbsp;</td>
+</tr>
+<tr height=19 style='height:12.8pt'>
+<td>
+MAT</td>
+<td>
+Match the lower-case greek letter with its capital form.</td>
+<td class=xl05>?</td>
+<td>
+?</td>
+<td class=xl05>a</td>
+<td class=xl05>?</td>
+<td class=xl05>G</td>
+<td class=xl05>f</td>
+<td class=xl05>F</td>
+</tr>
+</table>
+</div>
+</body>
+</html>
 ```
 
 ### https://api.pdf.co/v1/xls/convert/to/json
