@@ -2269,6 +2269,517 @@ Response:
     "name": "result.json"
 }
 ```
+result.json
+```
+{
+  "document": {
+    "page": {
+      "@index": "0",
+      "row": [
+        {
+          "column": [
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "24.0",
+                "@fontStyle": "Bold",
+                "@color": "#538DD3",
+                "@x": "36.00",
+                "@y": "34.44",
+                "@width": "242.81",
+                "@height": "24.00",
+                "#text": "Your Company Name"
+              }
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ]
+        },
+        {
+          "column": [
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "36.00",
+                "@y": "76.94",
+                "@width": "66.62",
+                "@height": "11.04",
+                "#text": "Your Address"
+              }
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ]
+        },
+        {
+          "column": [
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "36.00",
+                "@y": "91.46",
+                "@width": "69.14",
+                "@height": "11.04",
+                "#text": "City, State Zip"
+              }
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ]
+        },
+        {
+          "column": [
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@fontStyle": "Bold",
+                "@x": "461.02",
+                "@y": "115.94",
+                "@width": "98.42",
+                "@height": "11.04",
+                "#text": "Invoice No. 123456"
+              }
+            }
+          ]
+        },
+        {
+          "column": [
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@fontStyle": "Bold",
+                "@x": "436.54",
+                "@y": "130.46",
+                "@width": "122.90",
+                "@height": "11.04",
+                "#text": "Invoice Date 01/01/2016"
+              }
+            }
+          ]
+        },
+        {
+          "column": [
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@fontStyle": "Bold",
+                "@x": "36.00",
+                "@y": "154.94",
+                "@width": "63.62",
+                "@height": "11.04",
+                "#text": "Client Name"
+              }
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ]
+        },
+        {
+          "column": [
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "36.00",
+                "@y": "169.70",
+                "@width": "40.34",
+                "@height": "11.04",
+                "#text": "Address"
+              }
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ]
+        },
+        {
+          "column": [
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "36.00",
+                "@y": "184.22",
+                "@width": "69.14",
+                "@height": "11.04",
+                "#text": "City, State Zip"
+              }
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ]
+        },
+        {
+          "column": [
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "36.00",
+                "@y": "233.30",
+                "@width": "28.70",
+                "@height": "11.04",
+                "#text": "Notes"
+              }
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ]
+        },
+        {
+          "column": [
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@fontStyle": "Bold",
+                "@x": "36.00",
+                "@y": "316.25",
+                "@width": "22.58",
+                "@height": "11.04",
+                "#text": "Item"
+              }
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@fontStyle": "Bold",
+                "@x": "247.61",
+                "@y": "316.25",
+                "@width": "44.64",
+                "@height": "11.04",
+                "#text": "Quantity"
+              }
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@fontStyle": "Bold",
+                "@x": "398.95",
+                "@y": "316.25",
+                "@width": "26.91",
+                "@height": "11.04",
+                "#text": "Price"
+              }
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@fontStyle": "Bold",
+                "@x": "533.14",
+                "@y": "316.25",
+                "@width": "26.30",
+                "@height": "11.04",
+                "#text": "Total"
+              }
+            }
+          ]
+        },
+        {
+          "column": [
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "36.00",
+                "@y": "341.33",
+                "@width": "30.62",
+                "@height": "11.04",
+                "#text": "Item 1"
+              }
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "286.13",
+                "@y": "341.33",
+                "@width": "6.12",
+                "@height": "11.04",
+                "#text": "1"
+              }
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "398.35",
+                "@y": "341.33",
+                "@width": "27.51",
+                "@height": "11.04",
+                "#text": "40.00"
+              }
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "531.94",
+                "@y": "341.33",
+                "@width": "27.50",
+                "@height": "11.04",
+                "#text": "40.00"
+              }
+            }
+          ]
+        },
+        {
+          "column": [
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "36.00",
+                "@y": "362.45",
+                "@width": "30.62",
+                "@height": "11.04",
+                "#text": "Item 2"
+              }
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "286.13",
+                "@y": "362.45",
+                "@width": "6.12",
+                "@height": "11.04",
+                "#text": "2"
+              }
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "398.35",
+                "@y": "362.45",
+                "@width": "27.51",
+                "@height": "11.04",
+                "#text": "30.00"
+              }
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "531.94",
+                "@y": "362.45",
+                "@width": "27.50",
+                "@height": "11.04",
+                "#text": "60.00"
+              }
+            }
+          ]
+        },
+        {
+          "column": [
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "36.00",
+                "@y": "383.57",
+                "@width": "30.62",
+                "@height": "11.04",
+                "#text": "Item 3"
+              }
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "286.13",
+                "@y": "383.57",
+                "@width": "6.12",
+                "@height": "11.04",
+                "#text": "3"
+              }
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "398.35",
+                "@y": "383.57",
+                "@width": "27.51",
+                "@height": "11.04",
+                "#text": "20.00"
+              }
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "531.94",
+                "@y": "383.57",
+                "@width": "27.50",
+                "@height": "11.04",
+                "#text": "60.00"
+              }
+            }
+          ]
+        },
+        {
+          "column": [
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "36.00",
+                "@y": "404.93",
+                "@width": "30.62",
+                "@height": "11.04",
+                "#text": "Item 4"
+              }
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "286.13",
+                "@y": "404.93",
+                "@width": "6.12",
+                "@height": "11.04",
+                "#text": "4"
+              }
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "398.35",
+                "@y": "404.93",
+                "@width": "27.51",
+                "@height": "11.04",
+                "#text": "10.00"
+              }
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@x": "531.94",
+                "@y": "404.93",
+                "@width": "27.50",
+                "@height": "11.04",
+                "#text": "40.00"
+              }
+            }
+          ]
+        },
+        {
+          "column": [
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@fontStyle": "Bold",
+                "@x": "389.11",
+                "@y": "425.83",
+                "@width": "36.75",
+                "@height": "11.04",
+                "#text": "TOTAL"
+              }
+            },
+            {
+              "text": {
+                "@fontName": "Arial",
+                "@fontSize": "11.0",
+                "@fontStyle": "Bold",
+                "@x": "525.82",
+                "@y": "425.83",
+                "@width": "33.62",
+                "@height": "11.04",
+                "#text": "200.00"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+```
 
 ### https://api.pdf.co/v1/pdf/convert/to/text
 
